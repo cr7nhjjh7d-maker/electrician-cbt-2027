@@ -23,6 +23,7 @@
 <!--PWA-HEAD-END-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
+<script>try{var _p=null;try{_p=JSON.parse(localStorage.getItem('eq.pref'));}catch(e){}var _t=(_p==='dark'||_p==='light')?_p:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',_t);var _m=document.querySelector('meta[name="color-scheme"]');if(_m)_m.setAttribute('content',_t==='dark'?'dark light':'light dark');}catch(e){}</script>
 <title>자격증 공부</title>
 <meta name="description" content="자격증 공부 — 무료 자격증 학습 웹. 전기기능사(2027) 기본 문제 91개, 12문항 3분 진단 테스트와 취약 단원 처방, 60문항 실전 모의고사, 오답노트, 플래시카드, 내 자격증 추가(AI 문제 생성), 취득 가이드·학원/대학 찾기, 4개국어. 설치·로그인·개인정보 수집 없음.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self';">
@@ -468,6 +469,30 @@ html[data-theme="light"] .opt.ok .ol,html[data-theme="light"] .opt.no .ol,html[d
 html[data-theme="dark"] .deckrow .tab.on{color:#06231a}
 html[data-theme="dark"] .opt.ok .ol{color:#06231a}
 :focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+
+/* ---------- 공통 마감: 테마 토글 · 내 기록 배지 · 맨 위로 ---------- */
+:root{--pm-line:var(--line);--pm-surface:var(--panel);--pm-ink:var(--ink);--pm-ink2:var(--ink-2);--pm-soft:var(--panel-2)}
+.pm-theme-mount{display:flex;align-items:center;flex:0 0 auto}
+
+/* ===== 공통 마감 레이어: 테마 토글 · 기록 배지 · 맨 위로 ===== */
+.pm-theme{width:44px;height:44px;min-width:44px;flex:0 0 auto;display:grid;place-items:center;
+  border-radius:12px;border:1px solid var(--pm-line);background:var(--pm-surface);color:var(--pm-ink);
+  font-size:18px;line-height:1;cursor:pointer;transition:transform .12s,background .15s}
+.pm-theme:active{transform:scale(.94)}
+.pm-badge{display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:8px 12px;border-radius:12px;
+  background:var(--pm-soft);border:1px solid var(--pm-line);color:var(--pm-ink2);
+  font-size:12px;font-weight:700;line-height:1.4;word-break:keep-all}
+.pm-badge[hidden]{display:none}
+.pm-top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;
+  width:44px;height:44px;min-width:44px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--pm-line);background:var(--pm-surface);color:var(--pm-ink);
+  font-size:17px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease}
+.pm-top.show{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion: reduce){ .pm-top{transition:none} .pm-theme{transition:none} }
+
+.tb-title{padding:0 2px}
+
 </style>
 </head>
 
@@ -476,6 +501,7 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
   <div class="topbar">
     <button class="iconbtn" id="backBtn" data-action="back" aria-label="뒤로">‹</button>
     <div class="tb-title" id="tbTitle">전기기능사 필기</div>
+    <div class="pm-theme-mount" id="pmThemeMount"></div>
     <div class="tb-right" id="tbRight"></div>
   </div>
   <main id="view"></main>
@@ -593,6 +619,207 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
 .inlinebtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;margin-top:6px}
 .inlinebtn.danger{display:flex;width:100%;min-height:44px;margin-top:10px}
 </style>
+<script>
+
+/* ===== 공통 마감 레이어 (2026-12-16): 테마 1탭 · 내 기록 배지 · 맨 위로 ===== */
+(function () {
+  'use strict';
+  var D = document;
+  if (!D || !D.documentElement) return;
+  var root = D.documentElement;
+  var KEY = 'px.theme';
+  function safe(fn, d) { try { return fn(); } catch (e) { return d; } }
+
+  function lang() {
+    var l = String(safe(function () { return root.getAttribute('lang') || ''; }, '') || '').toLowerCase();
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+  var TXT = {
+    themeDark: { ko: '다크 모드로 전환', en: 'Switch to dark mode', ja: 'ダークモードに切り替え', zh: '切换到深色模式' },
+    themeLight: { ko: '라이트 모드로 전환', en: 'Switch to light mode', ja: 'ライトモードに切り替え', zh: '切换到浅色模式' },
+    top: { ko: '맨 위로', en: 'Back to top', ja: 'ページ上部へ', zh: '回到顶部' }
+  };
+  function T(k) { var o = TXT[k]; return o ? (o[lang()] || o.ko) : ''; }
+
+  /* ---------------- 테마 ---------------- */
+  function storedTheme() {
+    var v = safe(function () { return localStorage.getItem(KEY); }, null);
+    return (v === 'dark' || v === 'light') ? v : '';
+  }
+  function osTheme() {
+    var dark = safe(function () { return window.matchMedia('(prefers-color-scheme: dark)').matches; }, false);
+    return dark ? 'dark' : 'light';
+  }
+  function attrTheme() {
+    var a = String(safe(function () { return root.getAttribute('data-theme'); }, '') || '');
+    return (a === 'dark' || a === 'light') ? a : '';
+  }
+  function nowTheme() { return attrTheme() || storedTheme() || osTheme(); }
+
+  var themeBtn = null;
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var dark = nowTheme() === 'dark';
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    var label = T(dark ? 'themeLight' : 'themeDark');
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function setTheme(t, save) {
+    if (t !== 'dark' && t !== 'light') return;
+    root.setAttribute('data-theme', t);
+    safe(function () {
+      var m = D.querySelector('meta[name="color-scheme"]');
+      if (m) m.setAttribute('content', t === 'dark' ? 'dark light' : 'light dark');
+    });
+    if (save) safe(function () { localStorage.setItem(KEY, t); });
+    syncThemeBtn();
+    if (PM.hooks && typeof PM.hooks.onTheme === 'function') safe(function () { PM.hooks.onTheme(t); });
+  }
+  function toggleTheme() { setTheme(nowTheme() === 'dark' ? 'light' : 'dark', true); }
+
+  function buildThemeBtn() {
+    var mount = safe(function () { return D.querySelector('#pmThemeMount'); }, null);
+    if (!mount || !mount.insertBefore) return;
+    var b = D.createElement('button');
+    b.setAttribute('type', 'button');
+    b.setAttribute('id', 'pmTheme');
+    b.setAttribute('class', 'pm-theme');
+    b.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); toggleTheme(); });
+    mount.appendChild(b);
+    themeBtn = b;
+    syncThemeBtn();
+  }
+
+  /* ---------------- 내 기록 배지 ---------------- */
+  function renderBadge() {
+    var box = safe(function () { return D.getElementById('pmBadge'); }, null);
+    if (!box) return;
+    var txt = '';
+    try { txt = String(BADGE(lang()) || ''); } catch (e) { txt = ''; }
+    if (box.textContent !== txt) box.textContent = txt;
+    if (txt) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
+  }
+
+  /* ---------------- 맨 위로 ---------------- */
+  var SCROLLED = 300, topBtn = null;
+  function scroller() { return safe(function () { return D.querySelector(''); }, null); }
+  function scrollTop() {
+    if ('') {
+      var el = scroller();
+      if (el && el.scrollTo) { safe(function () { el.scrollTo({ top: 0, behavior: 'smooth' }); }); return; }
+    }
+    safe(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+  function placeTop() {
+    if (!topBtn) return;
+    safe(function () {
+      var vh = window.innerHeight || 844;
+      var off = 14;
+      var bars = '';
+      if (bars) {
+        var list = bars.split(',');
+        for (var i = 0; i < list.length; i++) {
+          var el = safe(function () { return D.querySelector(list[i]); }, null);
+          if (!el) continue;
+          var r = safe(function () { return el.getBoundingClientRect(); }, null);
+          if (!r || !r.height) continue;
+          if (r.top < vh && r.top > vh * 0.55) off = Math.max(off, Math.round(vh - r.top) + 10);
+        }
+      }
+      if (topBtn.style) topBtn.style.bottom = 'calc(' + off + 'px + env(safe-area-inset-bottom))';
+    });
+  }
+  function syncTop() {
+    if (!topBtn) return;
+    var y = 0;
+    if ('') {
+      var el = scroller();
+      y = el ? (el.scrollTop || 0) : 0;
+    } else {
+      y = safe(function () { return window.pageYOffset || root.scrollTop || 0; }, 0);
+    }
+    var on = y > SCROLLED;
+    if (on) topBtn.classList.add('show'); else topBtn.classList.remove('show');
+    if (on) placeTop();
+  }
+  function buildTopBtn() {
+    safe(function () {
+      var b = D.createElement('button');
+      b.setAttribute('type', 'button');
+      b.setAttribute('id', 'pmTop');
+      b.setAttribute('class', 'pm-top');
+      b.textContent = '⬆';
+      b.setAttribute('aria-label', T('top'));
+      b.setAttribute('title', T('top'));
+      b.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); scrollTop(); });
+      D.body.appendChild(b);
+      topBtn = b;
+      var target = null;
+      if ('') target = scroller();
+      var host = target || window;
+      if (host && host.addEventListener) host.addEventListener('scroll', syncTop, { passive: true });
+      if (window.addEventListener) window.addEventListener('resize', function () { placeTop(); syncTop(); }, { passive: true });
+      syncTop();
+    });
+  }
+
+  var PM = {
+    refresh: function () { safe(renderBadge); safe(placeTop); safe(syncTop); safe(syncThemeBtn); },
+    setTheme: setTheme,
+    toggle: toggleTheme,
+    lang: lang,
+    hooks: null
+  };
+  window.__PM = PM;
+
+  function boot() {
+    buildThemeBtn();
+    buildTopBtn();
+    renderBadge();
+    /* 언어가 바뀌면(html lang) 버튼 이름·배지를 그 언어로 다시 쓴다 */
+    if (typeof MutationObserver === 'function') {
+      safe(function () {
+        new MutationObserver(function () {
+          renderBadge(); syncThemeBtn();
+          if (topBtn) { topBtn.setAttribute('aria-label', T('top')); topBtn.setAttribute('title', T('top')); }
+        }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      });
+    }
+    safe(function () { D.addEventListener('visibilitychange', function () { if (!D.hidden) renderBadge(); }); });
+  }
+
+  /* 배지 값: 앱마다 다른 실제 저장 기록 */
+  function BADGE(L) {
+        var ST = window.__eqStats;
+        if (typeof ST !== 'function') return '';
+        var s = null;
+        try { s = ST(); } catch (e) { s = null; }
+        if (!s || !s.n) {
+          if (L === 'en') return '🏆 Your study record will show here after the first question';
+          if (L === 'ja') return '🏆 問題を解くとここに記録がたまります';
+          if (L === 'zh') return '🏆 做题后，这里会显示学习记录';
+          return '🏆 문제를 풀면 여기에 기록이 쌓여요';
+        }
+        var rate = (s.rate === null || s.rate === undefined) ? 0 : Math.round(s.rate);
+        if (L === 'en') return '🏆 ' + s.n + ' solved · ' + rate + '% correct · ' + s.wrong + ' to review';
+        if (L === 'ja') return '🏆 累計' + s.n + '問 · 正答率' + rate + '% · 復習' + s.wrong + '問';
+        if (L === 'zh') return '🏆 累计 ' + s.n + ' 题 · 正确率 ' + rate + '% · 待复习 ' + s.wrong + ' 题';
+        return '🏆 누적 ' + s.n + '문제 · 정답률 ' + rate + '% · 오답 ' + s.wrong + '개';
+  }
+
+  /* 자격증 공부 앱은 자체 테마 설정(eq.pref)을 쓰므로 1탭 토글도 그 설정에 맞춰 저장한다 */
+  PM.hooks = { onTheme: function (th) { try { localStorage.setItem('eq.pref', JSON.stringify(th)); } catch (e) { } } };
+
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+  else safe(boot);
+})();
+
+</script>
 <script>
 /* 출제기준 구조 (2027.1.1~2029.12.31) + 단원 개념 카드 */
 const BASE_SUBJECTS = [
@@ -3663,6 +3890,7 @@ function vPicker(){
     + '<h1>' + esc(t('brand')) + '</h1>'
     + '<p class="hero-sub">' + esc(t('picker.heroSub')) + '</p>'
     + '</header>';
+  h += '<div class="pm-badge" id="pmBadge" hidden></div>';
 
   var progressed = hasAnyProgress();
   if(progressed){
@@ -3963,6 +4191,14 @@ function copyResultLine(){
 }
 
 /* UX-2026-12-16 */
+/* 공통 마감 배지: 이 브라우저에 저장된 학습 기록 요약 (없으면 0) */
+window.__eqStats = function(){
+  try {
+    var A = aggAll();
+    return { n: A.c + A.w, rate: A.rate, wrong: wrongList().length };
+  } catch (e) { return { n: 0, rate: null, wrong: 0 }; }
+};
+
 function vHome(){
   var A = aggAll();
   var weak = weakUnits(2);
@@ -3994,6 +4230,7 @@ function vHome(){
     + '</button>'
     + '<div class="tinynote">' + esc(IS_CUSTOM ? t('cert.counts', {q:ALL.length, c:(CERT.cards || []).length}) : t('home.passNote')) + '</div>'
     + '</header>';
+  h += '<div class="pm-badge" id="pmBadge" hidden></div>';
 
   h += '<div class="row2" style="margin-top:10px">'
     + '<button class="dbtn" data-action="openGuide">' + icon('compass') + ' ' + esc(t('guide.viewGuide')) + '</button>'
@@ -4728,6 +4965,7 @@ function render(){
   host.innerHTML = '<div class="view-anim">' + bodyFor() + '</div>';
   window.scrollTo(0, 0);
   renderConfirm();
+  if (window.__PM) window.__PM.refresh();
 }
 function renderConfirm(){
   var root = document.getElementById('confirmRoot');
