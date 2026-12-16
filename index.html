@@ -2478,19 +2478,19 @@ const CATALOG = [
   {id:'elec', rank:1, nameKey:'cert.electricianName', cat:'elec', job:'elec', builtin:true, issuer:'qnet',
    url:'https://www.q-net.or.kr/', descKey:'catalog.desc.elec'},
   {id:'com2', rank:2, name:'컴퓨터활용능력 2급', cat:'it', job:'office', issuer:'korcham', subs:['컴퓨터 일반','스프레드시트 일반'],
-   url:'https://license.korcham.net/', descKey:'catalog.desc.com2'},
+   url:'https://license.korcham.net/', descKey:'catalog.desc.com2', names:{en:'Computer Proficiency Level 2', ja:'コンピュータ活用能力2級', zh:'计算机应用能力2级'}},
   {id:'jeongbo', rank:3, name:'정보처리기능사', cat:'it', job:'it', issuer:'qnet', subs:['전자계산기 일반','패키지 일반','PC 운영체제','정보 통신 일반'],
-   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.jeongbo'},
+   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.jeongbo', names:{en:'Information Processing Technician', ja:'情報処理技能士', zh:'信息处理技能士'}},
   {id:'forklift', rank:4, name:'지게차운전기능사', cat:'other', job:'field', issuer:'qnet', subs:['지게차 장치','안전관리'],
-   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.forklift'},
+   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.forklift', names:{en:'Forklift Operator Technician', ja:'フォークリフト運転技能士', zh:'叉车驾驶技能士'}},
   {id:'hazmat', rank:5, name:'위험물기능사', cat:'safe', job:'field', issuer:'qnet', subs:['위험물의 성질','화재예방과 소화','소방관계법령'],
-   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.hazmat'},
+   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.hazmat', names:{en:'Hazardous Materials Technician', ja:'危険物技能士', zh:'危险品技能士'}},
   {id:'safety', rank:6, name:'산업안전기사', cat:'safe', job:'field', issuer:'qnet', subs:['안전관리론','인간공학','기계위험방지기술','전기위험방지기술'],
-   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.safety'},
+   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.safety', names:{en:'Industrial Safety Engineer', ja:'産業安全技師', zh:'产业安全技师'}},
   {id:'koreanfood', rank:7, name:'한식조리기능사', cat:'other', job:'cook', issuer:'qnet', subs:['위생관리','안전관리','재료관리','음식관리'],
-   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.koreanfood'},
+   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.koreanfood', names:{en:'Korean Cuisine Cook Technician', ja:'韓国料理調理技能士', zh:'韩餐烹饪技能士'}},
   {id:'welding', rank:8, name:'용접기능사', cat:'safe', job:'field', issuer:'qnet', subs:['용접 일반','용접 재료','용접 설비'],
-   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.welding'}
+   url:'https://www.q-net.or.kr/', descKey:'catalog.desc.welding', names:{en:'Welding Technician', ja:'溶接技能士', zh:'焊接技能士'}}
 ];
 const CAT_CATS = ['all','elec','it','safe','other','mine'];
 const CAT_JOBS = ['all','elec','office','it','field','cook'];
@@ -2520,7 +2520,12 @@ const OFFICIAL_LINKS = {
   qnetSelf:{url:'https://www.q-net.or.kr/', key:'guide.linkQnetSelf'}
 };
 
-function catName(item){ return item.builtin ? t('cert.electricianName') : item.name; }
+function catName(item){
+  if(item.builtin) return t('cert.electricianName');
+  var n = item.names && item.names[CUR_LANG];
+  return n || item.name;
+}
+function catNameKo(item){ if(!item) return ''; if(item.builtin) return '전기기능사'; return item.name; }
 function catFind(id){ for(var i = 0; i < CATALOG.length; i++) if(CATALOG[i].id === id) return CATALOG[i]; return null; }
 function guideFor(catId){ return GUIDE[catId] || GUIDE_DEFAULT; }
 
@@ -3355,11 +3360,7 @@ function chipBtn(action, value, label, on, extra){
 }
 
 /* ---------- 자격증 카탈로그 계산 ---------- */
-function certNameKo(item){
-  if(!item) return '';
-  if(item.builtin) return '전기기능사';
-  return item.name || '';
-}
+function certNameKo(item){ return catNameKo(item) || ''; }
 function answeredCountFor(cert){
   var n = 0;
   (cert.questions || []).forEach(function(q){ if(statOf(q.id)) n++; });
@@ -4715,7 +4716,7 @@ function handle(action, el){
         showToast(t('cert.addedFromCatalog', {name:existing.name}));
         break;
       }
-      var created = createEmptyCert(cat.name, (cat.subs || []).slice(), [], catId);
+      var created = createEmptyCert(catName(cat), (cat.subs || []).slice(), [], catId);
       if(!created){ showToast(t('cert.aiErrFormat')); break; }
       setCurrentCertId(created.id);
       useCertById(created.id);
