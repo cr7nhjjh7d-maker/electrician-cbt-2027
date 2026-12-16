@@ -35,45 +35,49 @@
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#070b0e;
-  --bg-2:#0b1116;
-  --panel:#101a20;
-  --panel-2:#0c141a;
-  --line:#1e2b34;
-  --line-2:#2b3d48;
-  --ink:#e9f2f4;
-  --ink-2:#b6c7cd;
-  --muted:#7b929c;
-  --lime:#43e0a0;
-  --cyan:#4fc9e8;
-  --amber:#ffc247;
-  --red:#ff6271;
-  --okbg:rgba(67,224,160,.13);
-  --nobg:rgba(255,98,113,.13);
-  --selbg:rgba(79,201,232,.14);
-  --glow:rgba(67,224,160,.28);
-  --grid:rgba(120,190,175,.055);
+  /* 2026-12-16 스터디 노트 & 형광펜 — 눈 편한 웜 다크 */
+  --bg:#141413;
+  --bg-2:#1a1a18;
+  --panel:#1f1f1d;
+  --panel-2:#181816;
+  --line:#2e2e2a;
+  --line-2:#3f3f39;
+  --ink:#f5f5f0;
+  --ink-2:#d4d4cc;
+  --muted:#a3a39b;
+  --lime:#4ade80;
+  --hl:#fde047;
+  --cyan:#38bdf8;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --okbg:rgba(74,222,128,.14);
+  --nobg:rgba(248,113,113,.14);
+  --selbg:rgba(56,189,248,.14);
+  --glow:rgba(74,222,128,.24);
+  --grid:rgba(245,245,240,.045);
 }
 html[data-theme="light"]{
   color-scheme:light;
-  --bg:#eef2f1;
-  --bg-2:#e6ecea;
-  --panel:#ffffff;
-  --panel-2:#f4f7f6;
-  --line:#d9e2df;
-  --line-2:#c3d1cd;
-  --ink:#0e1c22;
-  --ink-2:#3c515a;
-  --muted:#697f88;
-  --lime:#0e9a68;
-  --cyan:#0d7f9e;
-  --amber:#a06c00;
-  --red:#c5313c;
-  --okbg:rgba(14,154,104,.11);
-  --nobg:rgba(197,49,60,.09);
-  --selbg:rgba(13,127,158,.10);
-  --glow:rgba(14,154,104,.20);
-  --grid:rgba(20,90,80,.05);
+  /* 2026-12-16 스터디 노트 & 형광펜 — 웜 아이보리(#FAF9F5) · 잉크(#18181B) · 포레스트 그린(#15803D) + 형광펜(#FEF08A) */
+  --bg:#FAF9F5;
+  --bg-2:#F2F0E8;
+  --panel:#FFFFFF;
+  --panel-2:#F5F3EC;
+  --line:#E4E0D4;
+  --line-2:#D5CFBF;
+  --ink:#18181B;
+  --ink-2:#3F3F46;
+  --muted:#5E5A52;
+  --lime:#15803D;
+  --hl:#FEF08A;
+  --cyan:#0E7490;
+  --amber:#A16207;
+  --red:#B91C1C;
+  --okbg:rgba(21,128,61,.10);
+  --nobg:rgba(185,28,28,.09);
+  --selbg:rgba(21,128,61,.08);
+  --glow:rgba(21,128,61,.18);
+  --grid:rgba(24,24,27,.045);
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -444,6 +448,25 @@ textarea.finput{min-height:88px;resize:vertical}
 #toast.undo{display:flex;align-items:center;gap:10px;text-align:left;pointer-events:auto}
 .tundo-btn{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;flex:0 0 auto}
 /* UX-2026-12-16 */
+
+/* ---------- 2026-12-16 스터디 노트 & 형광펜 테마 보강 ---------- */
+.hero h1{display:inline-block; background:linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding:0 3px; margin-left:-3px}
+.hero{border-left:4px solid var(--lime)}
+.crit,.gcard,.reccard,.currentcard,.subjrow,.ddcard{border-left:3px solid var(--line-2)}
+.reccard{border-left:3px solid var(--lime)}
+.eyebrow{color:var(--lime); background:var(--okbg); border-color:color-mix(in srgb,var(--lime) 35%,transparent)}
+.sec-title h2{border-bottom:2px solid var(--hl); display:inline-block; padding-bottom:1px}
+button.today-line{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:44px; text-align:left; font-family:inherit; font-weight:700; cursor:pointer; color:var(--ink-2); background:var(--panel-2); border:1px dashed var(--line-2); padding:9px 12px; margin:10px 0 0; border-radius:12px; font-size:12.5px; line-height:1.5}
+button.today-line::after{content:'→'; font-weight:900; color:var(--lime); flex:0 0 auto}
+button.today-line:active{transform:scale(.99)}
+.rec-name{background:linear-gradient(transparent 60%, var(--hl) 60%, var(--hl) 94%, transparent 94%)}
+.rb-k{color:var(--lime)}
+.rb-btn{border-color:var(--lime)}
+.dbtn.pri{color:#fff}
+html[data-theme="dark"] .dbtn.pri{color:#06231a}
+html[data-theme="dark"] .deckrow .tab.on{color:#06231a}
+html[data-theme="dark"] .opt.ok .ol{color:#06231a}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
 </style>
 </head>
 
@@ -2515,6 +2538,8 @@ Object.keys(I18N_EXTRA4).forEach(function(l){ if(I18N[l]){ Object.keys(I18N_EXTR
 /* 추가 사전 5 (2026-12-16 무마찰 UX: 시험일 D-day · 5분 미니 모드 · 1탭 예시 · 1줄 복사 · Undo) — 로드 시 I18N 에 병합 */
 const I18N_EXTRA5 = {
 ko: {
+  "pick.recTitleStart":"가장 많이 찾는 기본 자격증 · 바로 시작",
+  "pick.recSubStart":"기본 문제 91개와 학습 가이드가 준비되어 있어요",
   "dd.title":"내 시험일 D-day",
   "dd.label":"시험 날짜 선택",
   "dd.none":"날짜를 고르면 D-day가 표시돼요",
@@ -2546,6 +2571,8 @@ ko: {
   "undo.done":"되돌렸어요"
 },
 en: {
+  "pick.recTitleStart":"Most-searched starter certificate · Start now",
+  "pick.recSubStart":"91 basic questions and a study guide are ready to go",
   "dd.title":"My exam day D-day",
   "dd.label":"Choose exam date",
   "dd.none":"Pick a date to see your D-day",
@@ -2577,6 +2604,8 @@ en: {
   "undo.done":"Restored"
 },
 ja: {
+  "pick.recTitleStart":"最も多く探される基本資格・今すぐ開始",
+  "pick.recSubStart":"基本問題91問と学習ガイドが用意されています",
   "dd.title":"試験日 D-day",
   "dd.label":"試験日を選ぶ",
   "dd.none":"日付を選ぶと D-day が表示されます",
@@ -2608,6 +2637,8 @@ ja: {
   "undo.done":"元に戻しました"
 },
 zh: {
+  "pick.recTitleStart":"最常被搜索的基础证书 · 立即开始",
+  "pick.recSubStart":"已准备好 91 道基础题和学习指南",
   "dd.title":"我的考试日 D-day",
   "dd.label":"选择考试日期",
   "dd.none":"选择日期后显示 D-day",
@@ -3598,12 +3629,21 @@ function pickerRec(){
   if(target.builtin){
     return {name:catName(target), catId:'elec', certId:BUILTIN_ID, guideId:'elec',
       why:t('pick.whyReady', {q:91, months:months}),
-      why2:second ? t('pick.whyVs', {name:catName(second), months:monthsText(second.id)}) : ''};
+      why2:''};   /* 2026-12-16: 다른 자격증을 깎아내리는 비교 문구 제거 */
   }
   var desc = t(target.descKey);
   return {name:catName(target), catId:target.id, certId:'', guideId:target.id,
     why:t('pick.whyJob', {job:t('picker.job' + ({elec:'Elec', office:'Office', it:'It', field:'Field', cook:'Cook', all:'All'}[target.job] || 'All')), months:months}) + ' ' + desc,
-    why2:second ? t('pick.whyVs', {name:catName(second), months:monthsText(second.id)}) : t('pick.whyVs2')};
+    why2:t('pick.whyVs2')};
+}
+/* 2026-12-16: 첫 방문(진행 기록·D-day·내 자격증 모두 없음) 판별 */
+function hasAnyProgress(){
+  try {
+    if(aggAll().seen > 0) return true;
+    if(examDateStr()) return true;
+    if(mineCerts().length > 0) return true;
+  } catch(e) {}
+  return false;
 }
 function monthsText(catId){
   var g = guideFor(catId);
@@ -3623,20 +3663,23 @@ function vPicker(){
     + '<p class="hero-sub">' + esc(t('picker.heroSub')) + '</p>'
     + '</header>';
 
-  h += '<div class="currentcard">'
-    + '<span class="sl">' + esc(t('picker.current')) + '</span>'
-    + '<b class="cur-name">' + esc(curName) + '</b>'
-    + '<span class="tinynote">' + (IS_CUSTOM ? esc(t('cert.counts', {q:curStats.q, c:curStats.c})) : esc(t('home.bankInfo'))) + '</span>'
-    + '<div class="row2"><button class="dbtn pri" data-action="openCert" data-cat="' + (IS_CUSTOM ? '' : 'elec') + '">' + esc(t('picker.continue')) + '</button>'
-    + '<button class="dbtn" data-action="certs">' + esc(t('picker.manage')) + '</button></div>'
-    + '</div>';
+  var progressed = hasAnyProgress();
+  if(progressed){
+    h += '<div class="currentcard">'
+      + '<span class="sl">' + esc(t('picker.current')) + '</span>'
+      + '<b class="cur-name">' + esc(curName) + '</b>'
+      + '<span class="tinynote">' + (IS_CUSTOM ? esc(t('cert.counts', {q:curStats.q, c:curStats.c})) : esc(t('home.bankInfo'))) + '</span>'
+      + '<div class="row2"><button class="dbtn pri" data-action="openCert" data-cat="' + (IS_CUSTOM ? '' : 'elec') + '">' + esc(t('picker.continue')) + '</button>'
+      + '<button class="dbtn" data-action="certs">' + esc(t('picker.manage')) + '</button></div>'
+      + '</div>';
+  }
 
   var pr = pickerRec();
   if(pr){
     h += '<div class="reccard">'
-      + '<span class="sl">' + esc(t('pick.recTitle')) + '</span>'
+      + '<span class="sl">' + esc(progressed ? t('pick.recTitle') : t('pick.recTitleStart')) + '</span>'
       + '<b class="rec-name">' + esc(pr.name) + '</b>'
-      + '<p class="why-line"><b>' + esc(t('pick.recSub')) + '</b> ' + esc(pr.why) + '</p>'
+      + '<p class="why-line"><b>' + esc(progressed ? t('pick.recSub') : t('pick.recSubStart')) + '</b> ' + esc(pr.why) + '</p>'
       + (pr.why2 ? '<p class="tinynote">' + esc(pr.why2) + '</p>' : '')
       + '<div class="row2">'
       + '<button class="dbtn pri" data-action="openCert" data-cat="' + esc(pr.catId || '') + '" data-cert="' + esc(pr.certId || '') + '">' + esc(t('pick.recStart')) + '</button>'
@@ -3941,7 +3984,7 @@ function vHome(){
     + '</div>'
     + '<div class="bar goalbar"><i style="width:' + goalBar + '%"></i></div>'
     + (started ? '<div class="resume-box" id="resumeBox"><span class="rb-k">' + esc(t('resume.label')) + '</span><button type="button" class="rb-btn" data-action="resume">' + esc(t('resume.btn', {name:certDisplayName()})) + '</button></div>' : '')
-    + '<p class="today-line" id="todayLine">' + esc(t('today.one', {task: todayOneThing()})) + '</p>'
+    + '<button type="button" class="today-line" id="todayLine" data-action="todayGo">' + esc(t('today.one', {task: todayOneThing()})) + '</button>'
     + ddCardHtml()
     + (!started ? '<button type="button" class="btn-example" data-action="example"><b>' + esc(t('example.btn')) + '</b><span>' + esc(t('example.sub')) + '</span></button>' : '')
     + '<button class="cta" data-action="' + rec.act + '"' + (rec.u ? ' data-u="' + rec.u + '"' : '') + '>'
@@ -4732,8 +4775,14 @@ function answerQuiz(i){
   recordAnswer(q.id, ok, s.kind);
   render();
   try{
-    var ex = document.querySelector('.expl');
-    if(ex && ex.scrollIntoView) ex.scrollIntoView({block:'center', behavior:'smooth'});
+    /* 2026-12-16: 해설만 가운데로 보내 질문이 화면 밖으로 밀리던 문제 → 질문 본문 + 내 답/정답이 함께 보이게 */
+    var qt = document.querySelector('.qtext');
+    if(qt && qt.getBoundingClientRect){
+      var topbar = document.querySelector('.topbar');
+      var th = topbar ? topbar.getBoundingClientRect().height : 56;
+      var y = qt.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - th - 14;
+      if(window.scrollTo) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
   }catch(e){}
 }
 function nextQuiz(){
@@ -5214,6 +5263,15 @@ function handle(action, el){
       break;
     case 'mini5': startQuiz(miniQids(), t('mini5.title'), 'mini', null); break;
     case 'example': startQuiz(sampleQids(5), t('example.title'), 'example', null); break;
+    case 'todayGo': {
+      var wt = wrongList();
+      if(wt.length){ startQuiz(wt.slice(0, 5).map(function(q){ return q.id; }), t('wrong.retry', {n:Math.min(5, wt.length)}), 'wrong', null); break; }
+      if(!aggAll().seen){ startQuiz(sampleQids(5), t('example.title'), 'example', null); break; }
+      var ut = weakUnits(1);
+      if(ut.length){ startQuiz(unitIds(ut[0].id, UN[ut[0].id] ? UN[ut[0].id].si : 0), UN[ut[0].id].name, 'unit', ut[0].id); }
+      else { startQuiz(sampleQids(5), t('example.title'), 'example', null); }
+      break;
+    }
     case 'resume': {
       var w3 = wrongList();
       if(w3.length){ startQuiz(w3.slice(0, 5).map(function(q){ return q.id; }), t('wrong.retry', {n:Math.min(5, w3.length)}), 'wrong', null); }
@@ -5366,7 +5424,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete'){
    외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
 (function () {
   'use strict';
-  var CFG = {"id": "cbt", "theme": "#0b1116"};
+  var CFG = {"id": "cbt", "theme": "#15803D", "chip": {"bg": "#14532D", "fg": "#F0FDF4", "goBg": "#FEF08A", "goFg": "#18181B"}, "chipMount": ""};
   if (!CFG) return;
   var STR = {
     ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
@@ -5411,7 +5469,8 @@ if(document.readyState === 'interactive' || document.readyState === 'complete'){
   var deferred = null;
   var chipEl = null;
 
-  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
+  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
 
   function copyLink(btn) {
     var url = '';
@@ -5435,11 +5494,12 @@ if(document.readyState === 'interactive' || document.readyState === 'complete'){
       if (!st) {
         st = document.createElement('style');
         st.setAttribute('id', 'pwaChipStyle');
-        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+        var cb = (CFG && CFG.chip) || {};
+        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
           '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
           '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
-          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
-          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
         (document.head || document.documentElement || document.body).appendChild(st);
       }
       chipEl = document.createElement('div');
@@ -5466,7 +5526,11 @@ if(document.readyState === 'interactive' || document.readyState === 'complete'){
       x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
       x.addEventListener('click', closeChip);
       chipEl.appendChild(x);
-      document.body.appendChild(chipEl);
+      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
+         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
+      var host = document.body;
+      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
+      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
     });
   }
 
@@ -5474,7 +5538,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete'){
     safe(registerSW);
     if (!document || !document.body) return;
     if (isStandalone()) return;
-    if (store('pwa.chip.dismiss') === '1') return;
+    if (store(dismissKey()) === '1') return;
     var u = ua();
     var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
     if (inapp) { mountChip('inapp'); return; }
@@ -5485,7 +5549,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete'){
       window.addEventListener('beforeinstallprompt', function (ev) {
         try { ev.preventDefault(); } catch (e) {}
         deferred = ev;
-        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        if (store(dismissKey()) === '1' || isStandalone()) return;
         mountChip('install', function () {
           safe(function () {
             if (!deferred) return;
