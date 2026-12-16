@@ -493,6 +493,44 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
 
 .tb-title{padding:0 2px}
 
+
+/* ── 2026-12-16 ⭐ 내 즐겨찾기 모아보기 (진도율 · 정답률 · 시험 D-day) ── */
+.favsum{margin:12px 0 4px;padding:13px 13px 12px;border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:16px;background:var(--panel)}
+.fs-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fs-head .fs-ico{font-size:15px;line-height:1}
+.fs-head b{font-size:14px;font-weight:800}
+.fs-dday{margin-left:auto;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2)}
+.fs-dday.on{border-color:color-mix(in srgb,var(--lime) 50%,var(--line));color:var(--lime)}
+.fs-dk{font-size:10px;color:var(--muted);margin-right:5px;font-weight:700}
+.fs-empty{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.fs-list{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.fs-item{border:1px solid var(--line);border-radius:13px;background:var(--panel-2);padding:10px}
+.fs-top{display:flex;align-items:center;gap:6px}
+.fs-name{flex:1;min-width:0;font-size:13.5px;font-weight:800;line-height:1.35;word-break:keep-all}
+.fs-star{flex:0 0 auto;width:44px;height:44px;margin:-6px -6px -6px 0;padding:0;border:0;border-radius:12px;background:transparent;color:var(--amber);font-size:17px;line-height:1;cursor:pointer}
+.fs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.fs-cell{display:flex;flex-direction:column;gap:2px;min-width:0;padding:6px 7px;border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+.fs-k{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.25}
+.fs-v{font-size:13px;font-weight:800;line-height:1.25}
+.fs-ddv{font-size:11.5px}
+.fs-cell small{font-size:9.5px;color:var(--muted);line-height:1.25}
+.fs-bar{display:block;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.fs-bar span{display:block;height:100%;background:var(--lime);border-radius:999px}
+.fs-act{margin-top:8px;display:flex}
+.fs-act .dbtn{flex:1 1 auto;height:44px;min-height:44px;font-size:13px}
+.favbtn{flex:1 1 92px}
+.favbtn.on{border-color:var(--lime);color:var(--lime);background:color-mix(in srgb,var(--lime) 12%,transparent)}
+.mycert .row2{flex-wrap:wrap}
+.mycert .row2 .dbtn{flex:1 1 92px}
+/* 긴 사용법 3줄 → 인라인 SVG 4컷 흐름 + 1줄 키워드 */
+.how-flow{margin-top:2px}
+.how-svg{display:block;width:100%;max-width:360px;height:auto}
+.how-b{fill:var(--panel);stroke:var(--line-2);stroke-width:1.4}
+.how-b.on{fill:var(--selbg);stroke:var(--cyan)}
+.how-n{font-size:12px;font-weight:800;fill:var(--muted)}
+.how-t{font-size:8.5px;font-weight:800;fill:var(--ink-2)}
+.how-a{fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.how-kw{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
 </style>
 </head>
 
@@ -2945,6 +2983,104 @@ zh: {
 Object.keys(I18N_EXTRA5).forEach(function(l){ if(I18N[l]){ Object.keys(I18N_EXTRA5[l]).forEach(function(k){ I18N[l][k] = I18N_EXTRA5[l][k]; }); } });
 
 
+/* 추가 사전 6 (2026-12-16 ⭐ 내 즐겨찾기 모아보기 · 진도율·정답률·D-day · SVG 사용법 흐름) — 로드 시 I18N 에 병합 */
+const I18N_EXTRA6 = {
+ko: {
+  "fs.title":"⭐ 내 즐겨찾기 모아보기",
+  "fs.empty":"아직 찜한 자격증이 없어요. 아래 카드의 ☆ 찜을 누르면 진도율·정답률·시험 D-day가 여기에 모여요.",
+  "fs.dday":"시험 D-day",
+  "fs.noDday":"시험일 미설정",
+  "fs.progress":"진도율",
+  "fs.accuracy":"정답률",
+  "fs.accuracySub":"푼 문제 기준",
+  "fs.study":"이어서 공부",
+  "fs.notAdded":"추가 전",
+  "fs.fav":"찜",
+  "fs.addAria":"내 즐겨찾기에 추가: {name}",
+  "fs.removeAria":"내 즐겨찾기에서 빼기: {name}",
+  "fs.added":"⭐ 즐겨찾기에 추가했어요",
+  "fs.removed":"즐겨찾기에서 뺐어요",
+  "fs.progressVal":"{a}/{b}문제",
+  "how.s1":"고르기",
+  "how.s2":"진단 12문항",
+  "how.s3":"약한 단원 처방",
+  "how.s4":"오답·카드 암기",
+  "how.kw":"공식 기출 없음 · 내 문제·AI 문제는 이 브라우저에만 저장",
+  "how.aria":"사용 순서: 고르기 → 진단 12문항 → 약한 단원 처방 → 오답·카드 암기"
+},
+en: {
+  "fs.title":"⭐ My bookmarked certificates",
+  "fs.empty":"No bookmarked certificates yet. Tap ☆ Fav on a card below to gather progress, accuracy and exam D-day here.",
+  "fs.dday":"Exam D-day",
+  "fs.noDday":"No exam date set",
+  "fs.progress":"Progress",
+  "fs.accuracy":"Accuracy",
+  "fs.accuracySub":"of answered questions",
+  "fs.study":"Continue studying",
+  "fs.notAdded":"Not added",
+  "fs.fav":"Fav",
+  "fs.addAria":"Add to my favorites: {name}",
+  "fs.removeAria":"Remove from my favorites: {name}",
+  "fs.added":"⭐ Added to favorites",
+  "fs.removed":"Removed from favorites",
+  "fs.progressVal":"{a}/{b} questions",
+  "how.s1":"Pick",
+  "how.s2":"Diag 12 Q",
+  "how.s3":"Weak plan",
+  "how.s4":"Wrong·Cards",
+  "how.kw":"No official past papers · your or AI questions stay in this browser only",
+  "how.aria":"How it works: Pick → Diagnostic 12 questions → Weak-unit plan → Wrong answers & flashcards"
+},
+ja: {
+  "fs.title":"⭐ お気に入り資格まとめ",
+  "fs.empty":"お気に入りの資格はまだありません。下のカードの☆お気に入りを押すと、進捗率・正答率・試験D-dayがここにまとまります。",
+  "fs.dday":"試験D-day",
+  "fs.noDday":"試験日未設定",
+  "fs.progress":"進捗率",
+  "fs.accuracy":"正答率",
+  "fs.accuracySub":"解答した問題基準",
+  "fs.study":"続けて学習",
+  "fs.notAdded":"追加前",
+  "fs.fav":"お気に入り",
+  "fs.addAria":"お気に入りに追加：{name}",
+  "fs.removeAria":"お気に入りから削除：{name}",
+  "fs.added":"⭐ お気に入りに追加しました",
+  "fs.removed":"お気に入りから削除しました",
+  "fs.progressVal":"{a}/{b}問",
+  "how.s1":"選ぶ",
+  "how.s2":"診断12問",
+  "how.s3":"弱点処方",
+  "how.s4":"誤答・カード",
+  "how.kw":"公式過去問なし・自作・AI問題はこのブラウザにのみ保存",
+  "how.aria":"使い方：選ぶ → 診断12問 → 弱点単元の処方 → 誤答・カードで暗記"
+},
+zh: {
+  "fs.title":"⭐ 我的收藏资格证",
+  "fs.empty":"还没有收藏的资格证。点击下方卡片的☆收藏，进度率、正确率和考试D-day就会汇总在这里。",
+  "fs.dday":"考试D-day",
+  "fs.noDday":"未设置考试日",
+  "fs.progress":"进度率",
+  "fs.accuracy":"正确率",
+  "fs.accuracySub":"按已答题",
+  "fs.study":"继续学习",
+  "fs.notAdded":"未添加",
+  "fs.fav":"收藏",
+  "fs.addAria":"添加到我的收藏：{name}",
+  "fs.removeAria":"从我的收藏移除：{name}",
+  "fs.added":"⭐ 已添加到收藏",
+  "fs.removed":"已从收藏移除",
+  "fs.progressVal":"{a}/{b}题",
+  "how.s1":"选择",
+  "how.s2":"诊断12题",
+  "how.s3":"薄弱处方",
+  "how.s4":"错题·闪卡",
+  "how.kw":"不含官方真题 · 自编或AI题目仅保存在此浏览器",
+  "how.aria":"使用步骤：选择 → 诊断12题 → 薄弱单元处方 → 错题·闪卡记忆"
+}
+};
+Object.keys(I18N_EXTRA6).forEach(function(l){ if(I18N[l]){ Object.keys(I18N_EXTRA6[l]).forEach(function(k){ I18N[l][k] = I18N_EXTRA6[l][k]; }); } });
+
+
 /* 대표 인기 자격증 카탈로그 + 취득 가이드 (공식 안내 링크 · 저작권 안전: 외부 기출문제 수록 없음) */
 const CATALOG = [
   {id:'elec', rank:1, nameKey:'cert.electricianName', cat:'elec', job:'elec', builtin:true, issuer:'qnet',
@@ -3620,6 +3756,13 @@ function sanitizeBackup(obj){
       if(ck.length > 1000) return null;
       for(var j = 0; j < ck.length; j++){ if(validIds[ck[j]] && v[ck[j]]) co[ck[j]] = 1; }
       out[k] = co;
+    } else if(k === 'eq.examdate'){
+      if(typeof v !== 'string' || (v !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(v))) return null;
+      if(v !== '') out[k] = v;
+    } else if(/^eq\.fav\./.test(k)){
+      var fkk = k.slice(7);
+      if(!/^[A-Za-z0-9_:]{1,80}$/.test(fkk) || v !== 1) return null;
+      out[k] = 1;
     } else if(k === KDIAG){
       if(!v || typeof v !== 'object' || Array.isArray(v)) return null;
       var dm = {}, mk = Object.keys(v);
@@ -3851,6 +3994,7 @@ function catCardHtml(item){
     + '<p class="cat-desc">' + esc(t(item.descKey)) + '</p>'
     + '<div class="cat-actions">'
     + '<a class="footlink" href="' + item.url + '" target="_blank" rel="noopener noreferrer">' + esc(t('picker.official')) + '</a>'
+    + favBtnHtml(favKeyForCat(item), catName(item))
     + '<button class="dbtn" data-action="catGuide" data-cat="' + item.id + '">' + icon('compass') + ' ' + esc(t('guide.viewGuide')) + '</button>'
     + (item.builtin
         ? '<button class="dbtn pri" data-action="openCert" data-cat="' + item.id + '">' + esc(t('picker.start')) + '</button>'
@@ -3959,6 +4103,7 @@ function vPicker(){
       + '<button class="dbtn" data-action="catGuide" data-cat="' + esc(pr.guideId || 'elec') + '">' + esc(t('pick.recGuide')) + '</button>'
       + '</div></div>';
   }
+  h += favSummaryHtml();
 
   h += '<div class="sec-title"><h2>' + esc(t('picker.findTitle')) + '</h2><span>' + esc(t('picker.findSub')) + '</span></div>';
   h += '<div class="filters">';
@@ -3996,7 +4141,7 @@ function vPicker(){
     + '</div>';
 
   h += '<div class="sec-title"><h2>' + esc(t('picker.howTitle')) + '</h2><span>' + esc(t('brandSub')) + '</span></div>';
-  h += '<ul class="steps"><li>' + esc(t('picker.how1')) + '</li><li>' + esc(t('picker.how2')) + '</li><li>' + esc(t('picker.how3')) + '</li></ul>';
+  h += howFlowHtml();
   h += footerBlock();
   return h;
 }
@@ -4011,7 +4156,8 @@ function myCertRow(c){
     + '<span class="ur"><b>' + (isCur ? '✓' : '→') + '</b></span>'
     + '</button>'
     + '<div class="row2"><button class="dbtn ' + (isCur ? 'pri' : '') + '" data-action="myCertStudy" data-cert="' + esc(c.id) + '">' + esc(isCur ? t('picker.continue') : t('cert.select')) + '</button>'
-    + '<button class="dbtn" data-action="myCertEdit" data-cert="' + esc(c.id) + '">' + esc(t('cert.edit')) + '</button></div>'
+    + '<button class="dbtn" data-action="myCertEdit" data-cert="' + esc(c.id) + '">' + esc(t('cert.edit')) + '</button>'
+    + favBtnHtml(favKeyForCert(c), c.name) + '</div>'
     + '</div>';
 }
 
@@ -4179,6 +4325,104 @@ function handleExamDate(v){
   if(sub) sub.textContent = ds ? t('dd.subSet') : t('dd.subNone');
   showToast(ds ? t('dd.saved') : t('dd.cleared'));
 }
+
+/* ---------- 2026-12-16 ⭐ 내 즐겨찾기 모아보기 (진도율 · 정답률 · 시험 D-day) ---------- */
+const KFAVP = 'eq.fav.';
+function isFavKey(k){ return !!(k && LS.get(KFAVP + k, 0)); }
+function setFavKey(k, on){ if(!k) return; if(on) LS.set(KFAVP + k, 1); else LS.del(KFAVP + k); }
+function favKeys(){
+  var out = [];
+  try {
+    for(var i = 0; i < localStorage.length; i++){
+      var kk = localStorage.key(i);
+      if(kk && kk.indexOf(KFAVP) === 0) out.push(kk.slice(KFAVP.length));
+    }
+  } catch(e){}
+  out.sort();
+  return out;
+}
+function favKeyForCat(item){
+  if(!item) return '';
+  if(item.builtin || item.id === 'elec') return 'elec';
+  var c = findCertByCat(item.id);
+  return c ? ('cert:' + c.id) : ('cat:' + item.id);
+}
+function favKeyForCert(c){ return c ? ('cert:' + c.id) : ''; }
+function certStatsFor(qs){
+  var seen = 0, c = 0, w = 0, total = (qs || []).length;
+  (qs || []).forEach(function(q){ var st = statOf(q.id); if(st){ seen++; c += (st.c || 0); w += (st.w || 0); } });
+  return { total:total, seen:seen, pct: total ? Math.round(seen * 100 / total) : 0,
+           rate: (c + w) ? Math.round(c * 100 / (c + w)) : null };
+}
+function favItemInfo(key){
+  if(key === 'elec') return { key:key, name:t('cert.electricianName'), qs:B_ALL, act:'openCert', catId:'elec', certId:'', notAdded:false };
+  if(key.indexOf('cert:') === 0){
+    var c = findCert(key.slice(5)); if(!c) return null;
+    return { key:key, name:c.name, qs:(c.questions || []), act:'myCertStudy', catId:'', certId:c.id, notAdded:false };
+  }
+  if(key.indexOf('cat:') === 0){
+    var cat = catFind(key.slice(4)); if(!cat) return null;
+    return { key:key, name:catName(cat), qs:null, act:'catAdd', catId:cat.id, certId:'', notAdded:true };
+  }
+  return null;
+}
+function favBtnHtml(key, name){
+  var on = isFavKey(key);
+  return '<button type="button" class="dbtn favbtn' + (on ? ' on' : '') + '" data-action="favToggle" data-favkey="' + esc(key) + '"'
+    + ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t(on ? 'fs.removeAria' : 'fs.addAria', {name:name})) + '">'
+    + (on ? '★ ' : '☆ ') + esc(t('fs.fav')) + '</button>';
+}
+function favSummaryHtml(){
+  var keys = favKeys();
+  var ds = examDateStr();
+  var dd = ds ? examDdText() : t('fs.noDday');
+  var h = '<div class="favsum" id="favSum">';
+  h += '<div class="fs-head"><span class="fs-ico" aria-hidden="true">⭐</span><b>' + esc(t('fs.title')) + '</b>'
+     + '<span class="fs-dday' + (ds ? ' on' : '') + '"><span class="fs-dk">' + esc(t('fs.dday')) + '</span>' + esc(dd) + '</span></div>';
+  if(!keys.length){
+    h += '<p class="fs-empty">' + esc(t('fs.empty')) + '</p></div>';
+    return h;
+  }
+  var html = '';
+  keys.forEach(function(key){
+    var it = favItemInfo(key); if(!it) return;
+    var st = certStatsFor(it.qs);
+    var pctTxt = it.qs ? (st.pct + '%') : t('fs.notAdded');
+    var accTxt = it.qs ? (st.rate === null ? '–' : (st.rate + '%')) : '–';
+    var progTxt = it.qs ? t('fs.progressVal', {a:st.seen, b:st.total}) : t('fs.notAdded');
+    html += '<div class="fs-item">'
+      + '<div class="fs-top"><b class="fs-name">' + esc(it.name) + '</b>'
+      + '<button type="button" class="fs-star" data-action="favToggle" data-favkey="' + esc(key) + '" aria-pressed="true" aria-label="' + esc(t('fs.removeAria', {name:it.name})) + '">★</button></div>'
+      + '<div class="fs-grid">'
+      + '<div class="fs-cell"><span class="fs-k">' + esc(t('fs.progress')) + '</span><b class="fs-v">' + esc(pctTxt) + '</b>'
+      + '<i class="fs-bar" aria-hidden="true"><span style="width:' + (it.qs ? st.pct : 0) + '%"></span></i><small>' + esc(progTxt) + '</small></div>'
+      + '<div class="fs-cell"><span class="fs-k">' + esc(t('fs.accuracy')) + '</span><b class="fs-v">' + esc(accTxt) + '</b><small>' + esc(t('fs.accuracySub')) + '</small></div>'
+      + '<div class="fs-cell"><span class="fs-k">' + esc(t('fs.dday')) + '</span><b class="fs-v fs-ddv">' + esc(dd) + '</b></div>'
+      + '</div>'
+      + '<div class="fs-act"><button type="button" class="dbtn ' + (it.notAdded ? '' : 'pri') + '" data-action="' + it.act + '"'
+      + (it.catId ? ' data-cat="' + esc(it.catId) + '"' : '') + (it.certId ? ' data-cert="' + esc(it.certId) + '"' : '')
+      + '>' + esc(it.notAdded ? t('picker.add') : t('fs.study')) + '</button></div>'
+      + '</div>';
+  });
+  if(!html) return '';
+  h += '<div class="fs-list">' + html + '</div></div>';
+  return h;
+}
+/* 긴 "이렇게 씁니다" 3줄 → 인라인 SVG 4컷 흐름 + 짧은 1줄 키워드 */
+function howFlowHtml(){
+  var steps = [t('how.s1'), t('how.s2'), t('how.s3'), t('how.s4')];
+  var xs = [1, 93, 185, 277], w = 80;
+  var svg = '<svg class="how-svg" viewBox="0 0 360 48" role="img" aria-label="' + esc(t('how.aria')) + '">';
+  for(var i = 0; i < 4; i++){
+    svg += '<rect x="' + xs[i] + '" y="3" width="' + w + '" height="40" rx="10" class="how-b' + (i === 1 ? ' on' : '') + '"/>'
+        + '<text x="' + (xs[i] + w / 2) + '" y="20" text-anchor="middle" class="how-n">' + (i + 1) + '</text>'
+        + '<text x="' + (xs[i] + w / 2) + '" y="34" text-anchor="middle" class="how-t">' + esc(steps[i]) + '</text>';
+    if(i < 3) svg += '<path d="M' + (xs[i] + w + 1) + ' 23h7m0 0-2.6-2.6M' + (xs[i] + w + 8) + ' 23l-2.6 2.6" class="how-a"/>';
+  }
+  svg += '</svg>';
+  return '<div class="how-flow">' + svg + '<p class="how-kw">' + esc(t('how.kw')) + '</p></div>';
+}
+
 function todayOneThing(){
   var wl = wrongList();
   if(wl.length) return t('today.wrong', {n:wl.length});
@@ -5311,6 +5555,7 @@ function handle(action, el){
       if(!cat) break;
       var existing = findCertByCat(catId);
       if(existing){
+        if(isFavKey('cat:' + catId)){ setFavKey('cert:' + existing.id, true); setFavKey('cat:' + catId, false); }
         setCurrentCertId(existing.id);
         useCertById(existing.id);
         openCertEditor(existing.id);
@@ -5319,10 +5564,20 @@ function handle(action, el){
       }
       var created = createEmptyCert(catName(cat), (cat.subs || []).slice(), [], catId);
       if(!created){ showToast(t('cert.aiErrFormat')); break; }
+      if(isFavKey('cat:' + catId)){ setFavKey('cert:' + created.id, true); setFavKey('cat:' + catId, false); }
       setCurrentCertId(created.id);
       useCertById(created.id);
       openCertEditor(created.id);
       showToast(t('cert.addedFromCatalog', {name:created.name}));
+      break;
+    }
+    case 'favToggle': {
+      var fk = el.dataset.favkey;
+      if(!fk) break;
+      var on = !isFavKey(fk);
+      setFavKey(fk, on);
+      showToast(on ? t('fs.added') : t('fs.removed'));
+      render();
       break;
     }
     case 'certNew': openCertEditor(null); break;
