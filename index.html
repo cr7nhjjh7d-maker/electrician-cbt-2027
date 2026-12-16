@@ -621,6 +621,7 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
 </style>
 <script>
 
+
 /* ===== 공통 마감 레이어 (2026-12-16): 테마 1탭 · 내 기록 배지 · 맨 위로 ===== */
 (function () {
   'use strict';
@@ -630,11 +631,25 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
   var KEY = 'px.theme';
   function safe(fn, d) { try { return fn(); } catch (e) { return d; } }
 
+  /* 앱이 <html lang> 을 바꾸지 않고 자기 저장값으로만 언어를 기억하는 경우(보드게임 bg.lang)를 위해
+     html lang 이 한국어일 때만 앱 저장값을 한 번 더 본다. */
+  var LANG_KEY = '';
+  function storeLang() {
+    if (!LANG_KEY) return '';
+    var v = safe(function () { return localStorage.getItem(LANG_KEY); }, null);
+    if (v === null || v === undefined) return '';
+    var t = String(v);
+    try { var j = JSON.parse(t); if (typeof j === 'string') t = j; } catch (e) { }
+    t = String(t).toLowerCase();
+    return (t === 'en' || t === 'ja' || t === 'zh') ? t : '';
+  }
   function lang() {
     var l = String(safe(function () { return root.getAttribute('lang') || ''; }, '') || '').toLowerCase();
     if (l.indexOf('zh') === 0) return 'zh';
     if (l.indexOf('ja') === 0) return 'ja';
     if (l.indexOf('en') === 0) return 'en';
+    var s2 = storeLang();
+    if (s2) return s2;
     return 'ko';
   }
   var TXT = {
@@ -734,6 +749,24 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
       if (topBtn.style) topBtn.style.bottom = 'calc(' + off + 'px + env(safe-area-inset-bottom))';
     });
   }
+  /* 시트·모달이 열려 있으면 화면을 덮으므로 TOP 을 숨긴다(버튼을 가리지 않게) */
+  var overlayShown = false;
+  function refreshOverlay() {
+    var els = safe(function () { return D.querySelectorAll('[class*="sheet"],[class*="modal"],[class*="Modal"],[class*="overlay"]'); }, null);
+    overlayShown = false;
+    if (!els || !els.length) return;
+    var vw = safe(function () { return window.innerWidth || 390; }, 390);
+    var vh = safe(function () { return window.innerHeight || 844; }, 844);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var r = safe(function () { return el.getBoundingClientRect(); }, null);
+      if (!r || r.width < vw * 0.85 || r.height < vh * 0.5) continue;
+      var cs = safe(function () { return getComputedStyle(el); }, null);
+      if (!cs || cs.visibility === 'hidden' || Number(cs.opacity) < 0.05) continue;
+      overlayShown = true;
+      return;
+    }
+  }
   function syncTop() {
     if (!topBtn) return;
     var y = 0;
@@ -743,7 +776,7 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
     } else {
       y = safe(function () { return window.pageYOffset || root.scrollTop || 0; }, 0);
     }
-    var on = y > SCROLLED;
+    var on = y > SCROLLED && !overlayShown;
     if (on) topBtn.classList.add('show'); else topBtn.classList.remove('show');
     if (on) placeTop();
   }
@@ -778,6 +811,7 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
   window.__PM = PM;
 
   function boot() {
+    refreshOverlay();
     buildThemeBtn();
     buildTopBtn();
     renderBadge();
@@ -790,26 +824,37 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
         }).observe(root, { attributes: true, attributeFilter: ['lang'] });
       });
     }
-    safe(function () { D.addEventListener('visibilitychange', function () { if (!D.hidden) renderBadge(); }); });
+    safe(function () { D.addEventListener('visibilitychange', function () { if (!D.hidden) { refreshOverlay(); renderBadge(); syncTop(); } }); });
+    /* 언어 버튼을 누르면 앱이 문서를 다시 그린다. 조금 뒤에 배지·버튼 이름을 그 언어로 다시 쓴다. */
+    safe(function () {
+      D.addEventListener('click', function () { setTimeout(function () { refreshOverlay(); syncTop(); }, 240); }, true);
+    });
+    safe(function () {
+      D.addEventListener('click', function (e) {
+        var el = e && e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
+        if (!el) return;
+        setTimeout(function () { renderBadge(); syncThemeBtn(); if (topBtn) { topBtn.setAttribute('aria-label', T('top')); topBtn.setAttribute('title', T('top')); } }, 160);
+      }, true);
+    });
   }
 
   /* 배지 값: 앱마다 다른 실제 저장 기록 */
   function BADGE(L) {
-        var ST = window.__eqStats;
-        if (typeof ST !== 'function') return '';
-        var s = null;
-        try { s = ST(); } catch (e) { s = null; }
-        if (!s || !s.n) {
-          if (L === 'en') return '🏆 Your study record will show here after the first question';
-          if (L === 'ja') return '🏆 問題を解くとここに記録がたまります';
-          if (L === 'zh') return '🏆 做题后，这里会显示学习记录';
-          return '🏆 문제를 풀면 여기에 기록이 쌓여요';
-        }
-        var rate = (s.rate === null || s.rate === undefined) ? 0 : Math.round(s.rate);
-        if (L === 'en') return '🏆 ' + s.n + ' solved · ' + rate + '% correct · ' + s.wrong + ' to review';
-        if (L === 'ja') return '🏆 累計' + s.n + '問 · 正答率' + rate + '% · 復習' + s.wrong + '問';
-        if (L === 'zh') return '🏆 累计 ' + s.n + ' 题 · 正确率 ' + rate + '% · 待复习 ' + s.wrong + ' 题';
-        return '🏆 누적 ' + s.n + '문제 · 정답률 ' + rate + '% · 오답 ' + s.wrong + '개';
+            var ST = window.__eqStats;
+            if (typeof ST !== 'function') return '';
+            var s = null;
+            try { s = ST(); } catch (e) { s = null; }
+            if (!s || !s.n) {
+              if (L === 'en') return '🏆 Your study record will show here after the first question';
+              if (L === 'ja') return '🏆 問題を解くとここに記録がたまります';
+              if (L === 'zh') return '🏆 做题后，这里会显示学习记录';
+              return '🏆 문제를 풀면 여기에 기록이 쌓여요';
+            }
+            var rate = (s.rate === null || s.rate === undefined) ? 0 : Math.round(s.rate);
+            if (L === 'en') return '🏆 ' + s.n + ' solved · ' + rate + '% correct · ' + s.wrong + ' to review';
+            if (L === 'ja') return '🏆 累計' + s.n + '問 · 正答率' + rate + '% · 復習' + s.wrong + '問';
+            if (L === 'zh') return '🏆 累计 ' + s.n + ' 题 · 正确率 ' + rate + '% · 待复习 ' + s.wrong + ' 题';
+            return '🏆 누적 ' + s.n + '문제 · 정답률 ' + rate + '% · 오답 ' + s.wrong + '개';
   }
 
   /* 자격증 공부 앱은 자체 테마 설정(eq.pref)을 쓰므로 1탭 토글도 그 설정에 맞춰 저장한다 */
@@ -818,7 +863,6 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
   else safe(boot);
 })();
-
 </script>
 <script>
 /* 출제기준 구조 (2027.1.1~2029.12.31) + 단원 개념 카드 */
