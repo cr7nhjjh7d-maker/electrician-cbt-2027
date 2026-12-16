@@ -1,0 +1,33 @@
+{
+ "name": "자격증 공부 — 전기기능사·자격증 학습",
+ "short_name": "자격증 공부",
+ "description": "전기기능사(2027) 기본 문제 91개, 진단 테스트, 실전 모의고사, 오답노트, 플래시카드, 취득 가이드와 학원·대학 찾기까지 담은 무료 자격증 학습 웹. 4개국어·개인정보 없음.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#070b0e",
+ "theme_color": "#0b1116",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

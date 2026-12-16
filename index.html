@@ -2,11 +2,30 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<!--PWA-HEAD-START-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="자격증 공부">
+<meta name="apple-mobile-web-app-title" content="자격증 공부">
+<meta property="og:title" content="자격증 공부 — 전기기능사·자격증 학습">
+<meta property="og:description" content="전기기능사(2027) 기본 문제 91개, 진단 테스트, 실전 모의고사, 오답노트, 플래시카드, 취득 가이드와 학원·대학 찾기까지 담은 무료 자격증 학습 웹. 4개국어·개인정보 없음.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="자격증 공부">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="자격증 공부 — 전기기능사·자격증 학습">
+<meta name="twitter:description" content="전기기능사(2027) 기본 문제 91개, 진단 테스트, 실전 모의고사, 오답노트, 플래시카드, 취득 가이드와 학원·대학 찾기까지 담은 무료 자격증 학습 웹. 4개국어·개인정보 없음.">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/og-image.png">
+<!--PWA-HEAD-END-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>자격증 공부</title>
 <meta name="description" content="자격증 공부 — 무료 자격증 학습 웹. 전기기능사(2027) 기본 문제 91개, 12문항 3분 진단 테스트와 취약 단원 처방, 60문항 실전 모의고사, 오답노트, 플래시카드, 내 자격증 추가(AI 문제 생성), 취득 가이드·학원/대학 찾기, 4개국어. 설치·로그인·개인정보 수집 없음.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self';">
 <style>
 /* ================= 토큰 ================= */
 :root{
@@ -405,6 +424,26 @@ textarea.finput{min-height:88px;resize:vertical}
 .navrow{margin-bottom:54px;scroll-margin-bottom:120px}
 .sheet{margin-bottom:54px}
 .dock .in{gap:8px}
+
+/* ---------- 2026-12-16 무마찰 UX (시험일 D-day · 이어하기 · 오늘 할 일 · 1탭 예시 · 1줄 복사 · Undo) ---------- */
+.ddcard{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.dd-top{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:800}
+.dd-ico{font-size:15px}
+.dd-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dd-in{flex:1;min-width:150px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font:inherit;font-size:13.5px}
+.dd-num{font-size:20px;color:var(--lime);font-weight:800;white-space:nowrap}
+.dd-sub{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.resume-box{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel-2)}
+.rb-k{font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.rb-btn{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--cyan);background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:800;text-align:left;cursor:pointer}
+.today-line{margin:10px 0 0;padding:9px 12px;border-radius:12px;border:1px dashed var(--line-2);background:var(--panel-2);font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.btn-example{display:flex;flex-direction:column;gap:3px;width:100%;min-height:52px;margin-top:10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--lime);background:var(--okbg);color:var(--ink);text-align:left;cursor:pointer}
+.btn-example b{font-size:14.5px;font-weight:800;color:var(--lime)}
+.btn-example span{font-size:12px;color:var(--ink-2)}
+.line-copy{min-height:44px;margin-top:10px}
+#toast.undo{display:flex;align-items:center;gap:10px;text-align:left;pointer-events:auto}
+.tundo-btn{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;flex:0 0 auto}
+/* UX-2026-12-16 */
 </style>
 </head>
 
@@ -2473,6 +2512,136 @@ zh: {
 Object.keys(I18N_EXTRA4).forEach(function(l){ if(I18N[l]){ Object.keys(I18N_EXTRA4[l]).forEach(function(k){ I18N[l][k] = I18N_EXTRA4[l][k]; }); } });
 
 
+/* 추가 사전 5 (2026-12-16 무마찰 UX: 시험일 D-day · 5분 미니 모드 · 1탭 예시 · 1줄 복사 · Undo) — 로드 시 I18N 에 병합 */
+const I18N_EXTRA5 = {
+ko: {
+  "dd.title":"내 시험일 D-day",
+  "dd.label":"시험 날짜 선택",
+  "dd.none":"날짜를 고르면 D-day가 표시돼요",
+  "dd.days":"D-{n}일",
+  "dd.today":"D-DAY · 오늘이 시험이에요",
+  "dd.past":"시험일로부터 {n}일 지났어요",
+  "dd.subSet":"이 날짜는 이 브라우저에만 저장돼요 · 언제든 바꿀 수 있어요",
+  "dd.subNone":"시험 날짜를 고르면 남은 날을 세어 드려요 (저장은 이 브라우저에만)",
+  "dd.saved":"시험일을 저장했어요",
+  "dd.cleared":"시험일을 지웠어요",
+  "today.one":"오늘 할 일 딱 1개: {task}",
+  "today.wrong":"오답 {n}개 복습하기",
+  "today.example":"1탭 예시 5문제 풀어 보기",
+  "today.resume":"{name} 이어서 공부하기",
+  "resume.label":"어제 하던 거 이어서",
+  "resume.btn":"{name} 이어서 공부하기 →",
+  "resume.none":"이어서 할 기록이 아직 없어요. 예시 5문제로 시작해 보세요.",
+  "example.btn":"⚡ 1탭 예시로 바로 보기",
+  "example.sub":"예시 5문제를 풀고 채점·해설까지 10초 만에 체험",
+  "example.title":"1탭 예시 5문제",
+  "mini5.big":"출퇴근 5분 미니 모드",
+  "mini5.sub":"5문제만 가볍게 · 오답·약한 단원 우선",
+  "mini5.title":"출퇴근 5분 미니 모드 (5문제)",
+  "line.btn":"📋 내 결과 1줄 복사",
+  "line.boxTitle":"결과 1줄",
+  "line.tpl":"[자격증 공부] {cert} · {label} {pct}점 ({c}/{tt}) · {d}",
+  "line.copied":"결과 1줄을 복사했어요",
+  "undo.btn":"되돌리기",
+  "undo.done":"되돌렸어요"
+},
+en: {
+  "dd.title":"My exam day D-day",
+  "dd.label":"Choose exam date",
+  "dd.none":"Pick a date to see your D-day",
+  "dd.days":"D-{n} days",
+  "dd.today":"D-DAY · the exam is today",
+  "dd.past":"{n} days since the exam date",
+  "dd.subSet":"This date stays in this browser only · change it anytime",
+  "dd.subNone":"Pick your exam date to count the days left (saved in this browser only)",
+  "dd.saved":"Exam date saved",
+  "dd.cleared":"Exam date cleared",
+  "today.one":"Today's one thing: {task}",
+  "today.wrong":"Review {n} wrong answer(s)",
+  "today.example":"Try the 5-question one-tap example",
+  "today.resume":"Continue studying {name}",
+  "resume.label":"Continue where you left off",
+  "resume.btn":"Continue {name} →",
+  "resume.none":"Nothing to resume yet. Start with the 5-question example.",
+  "example.btn":"⚡ See it with a one-tap example",
+  "example.sub":"Try 5 sample questions with scoring and explanations in 10 seconds",
+  "example.title":"One-tap example · 5 questions",
+  "mini5.big":"5-minute commute mini mode",
+  "mini5.sub":"Just 5 questions · wrong and weak units first",
+  "mini5.title":"5-minute commute mini mode (5 questions)",
+  "line.btn":"📋 Copy my result as one line",
+  "line.boxTitle":"Result in one line",
+  "line.tpl":"[Cert Study] {cert} · {label} {pct} pts ({c}/{tt}) · {d}",
+  "line.copied":"Copied your one-line result",
+  "undo.btn":"Undo",
+  "undo.done":"Restored"
+},
+ja: {
+  "dd.title":"試験日 D-day",
+  "dd.label":"試験日を選ぶ",
+  "dd.none":"日付を選ぶと D-day が表示されます",
+  "dd.days":"D-{n}日",
+  "dd.today":"D-DAY・今日が試験日です",
+  "dd.past":"試験日から{n}日経ちました",
+  "dd.subSet":"この日付はこのブラウザにのみ保存されます・いつでも変更できます",
+  "dd.subNone":"試験日を選ぶと残り日数を計算します（保存はこのブラウザのみ）",
+  "dd.saved":"試験日を保存しました",
+  "dd.cleared":"試験日を消去しました",
+  "today.one":"今日やることは1つだけ：{task}",
+  "today.wrong":"間違えた{n}問を復習する",
+  "today.example":"1タップ例題5問を解いてみる",
+  "today.resume":"{name} の続きを勉強する",
+  "resume.label":"前回の続きから",
+  "resume.btn":"{name} の続きを勉強する →",
+  "resume.none":"続きの記録はまだありません。例題5問から始めてみましょう。",
+  "example.btn":"⚡ 1タップ例題ですぐ体験",
+  "example.sub":"例題5問を解いて採点・解説まで10秒で体験",
+  "example.title":"1タップ例題 5問",
+  "mini5.big":"通勤5分ミニモード",
+  "mini5.sub":"5問だけ気軽に・間違い・苦手単元を優先",
+  "mini5.title":"通勤5分ミニモード（5問）",
+  "line.btn":"📋 結果を1行でコピー",
+  "line.boxTitle":"結果1行",
+  "line.tpl":"【資格の勉強】{cert}・{label} {pct}点（{c}/{tt}）・{d}",
+  "line.copied":"結果1行をコピーしました",
+  "undo.btn":"元に戻す",
+  "undo.done":"元に戻しました"
+},
+zh: {
+  "dd.title":"我的考试日 D-day",
+  "dd.label":"选择考试日期",
+  "dd.none":"选择日期后显示 D-day",
+  "dd.days":"D-{n}天",
+  "dd.today":"D-DAY · 今天就是考试日",
+  "dd.past":"考试日已过去 {n} 天",
+  "dd.subSet":"此日期仅保存在本浏览器 · 可随时更改",
+  "dd.subNone":"选择考试日期即可计算剩余天数（仅保存在本浏览器）",
+  "dd.saved":"已保存考试日期",
+  "dd.cleared":"已清除考试日期",
+  "today.one":"今天只做一件事：{task}",
+  "today.wrong":"复习 {n} 道错题",
+  "today.example":"做一下 1 键示例 5 题",
+  "today.resume":"继续学习 {name}",
+  "resume.label":"继续上次学习",
+  "resume.btn":"继续学习 {name} →",
+  "resume.none":"还没有可继续的记录。先用示例 5 题开始吧。",
+  "example.btn":"⚡ 1 键示例立即体验",
+  "example.sub":"做 5 道示例题，10 秒体验评分与解析",
+  "example.title":"1 键示例 5 题",
+  "mini5.big":"通勤 5 分钟迷你模式",
+  "mini5.sub":"只做 5 题 · 错题和薄弱单元优先",
+  "mini5.title":"通勤 5 分钟迷你模式（5 题）",
+  "line.btn":"📋 复制一行结果",
+  "line.boxTitle":"一行结果",
+  "line.tpl":"【资格证书学习】{cert} · {label} {pct}分（{c}/{tt}）· {d}",
+  "line.copied":"已复制一行结果",
+  "undo.btn":"撤销",
+  "undo.done":"已恢复"
+}
+};
+Object.keys(I18N_EXTRA5).forEach(function(l){ if(I18N[l]){ Object.keys(I18N_EXTRA5[l]).forEach(function(k){ I18N[l][k] = I18N_EXTRA5[l][k]; }); } });
+
+
 /* 대표 인기 자격증 카탈로그 + 취득 가이드 (공식 안내 링크 · 저작권 안전: 외부 기출문제 수록 없음) */
 const CATALOG = [
   {id:'elec', rank:1, nameKey:'cert.electricianName', cat:'elec', job:'elec', builtin:true, issuer:'qnet',
@@ -3657,6 +3826,99 @@ function presCards(units){
       + '</div>';
   }).join('');
 }
+
+/* ---------- 2026-12-16 무마찰 UX: 시험일 D-day · 5분 미니 모드 · 1탭 예시 · 이어하기 · 1줄 복사 · Undo ---------- */
+const KEXAM = 'eq.examdate';
+function examDateStr(){ var v = LS.get(KEXAM, ''); return (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) ? v : ''; }
+function daysToExam(dateStr){
+  if(!dateStr) return null;
+  var p = dateStr.split('-');
+  var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((d.getTime() - today.getTime()) / 86400000);
+}
+function examDdText(){
+  var ds = examDateStr(); if(!ds) return '';
+  var n = daysToExam(ds); if(n === null) return '';
+  if(n > 0) return t('dd.days', {n:n});
+  if(n === 0) return t('dd.today');
+  return t('dd.past', {n:Math.abs(n)});
+}
+function ddCardHtml(){
+  var ds = examDateStr();
+  return '<div class="ddcard" id="ddCard">'
+    + '<div class="dd-top"><span class="dd-ico" aria-hidden="true">🎯</span><b>' + esc(t('dd.title')) + '</b></div>'
+    + '<div class="dd-row"><input type="date" id="examDate" class="dd-in" min="2026-01-01" max="2035-12-31" value="' + esc(ds) + '" aria-label="' + esc(t('dd.label')) + '">'
+    + '<b class="dd-num" id="ddNum">' + esc(ds ? examDdText() : t('dd.none')) + '</b></div>'
+    + '<p class="dd-sub" id="ddSub">' + esc(ds ? t('dd.subSet') : t('dd.subNone')) + '</p></div>';
+}
+function handleExamDate(v){
+  var s = String(v || '');
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) LS.set(KEXAM, s); else LS.del(KEXAM);
+  var ds = examDateStr();
+  var n = document.getElementById('ddNum');
+  var sub = document.getElementById('ddSub');
+  if(n) n.textContent = ds ? examDdText() : t('dd.none');
+  if(sub) sub.textContent = ds ? t('dd.subSet') : t('dd.subNone');
+  showToast(ds ? t('dd.saved') : t('dd.cleared'));
+}
+function todayOneThing(){
+  var wl = wrongList();
+  if(wl.length) return t('today.wrong', {n:wl.length});
+  var A = aggAll();
+  if(!A.seen) return t('today.example');
+  return t('today.resume', {name:certDisplayName()});
+}
+function sampleQids(n){
+  var ids = ALL.map(function(q){ return q.id; });
+  return ids.slice(0, Math.min(n || 5, ids.length));
+}
+function miniQids(){
+  var out = wrongList().map(function(q){ return q.id; }).slice(0, 5);
+  if(out.length < 5){
+    weakUnits(2).forEach(function(a){
+      if(out.length < 5){
+        unitIds(a.id, UN[a.id] ? UN[a.id].si : 0).forEach(function(id){ if(out.length < 5 && out.indexOf(id) < 0) out.push(id); });
+      }
+    });
+  }
+  if(out.length < 5){
+    ALL.forEach(function(q){ if(out.length < 5 && out.indexOf(q.id) < 0) out.push(q.id); });
+  }
+  return out.slice(0, 5);
+}
+var undoToastTimer = null, undoToastFn = null;
+function hideUndoToast(){
+  var el = document.getElementById('toast');
+  if(el) el.classList.remove('show', 'undo');
+  if(undoToastTimer){ clearTimeout(undoToastTimer); undoToastTimer = null; }
+  undoToastFn = null;
+}
+function showUndoToast(msg, fn){
+  var el = document.getElementById('toast');
+  if(!el){ if(fn) fn(); return; }
+  undoToastFn = fn || null;
+  el.innerHTML = '<span class="tundo-tx">' + esc(msg) + '</span> <button type="button" class="tundo-btn" data-action="undoToast">' + esc(t('undo.btn')) + '</button>';
+  el.classList.add('show', 'undo');
+  if(undoToastTimer) clearTimeout(undoToastTimer);
+  undoToastTimer = setTimeout(function(){ el.classList.remove('show', 'undo'); undoToastFn = null; }, 3800);
+}
+function resultLineText(){
+  var r = state.res; if(!r) return '';
+  var pctv = r.total ? Math.round(r.correct * 100 / r.total) : 0;
+  var label = r.kind === 'diag' ? t('result.labelDiag') : (r.kind === 'exam' ? t('result.labelExam') : t('result.labelQuiz'));
+  return t('line.tpl', {cert: certDisplayName(), label: label, pct: pctv, c: r.correct, tt: r.total, d: fmtDate(Date.now())});
+}
+function copyResultLine(){
+  var txt = resultLineText();
+  copyText(txt).then(function(ok){
+    if(ok) showToast(t('line.copied'));
+    else { state.confirm = {type:'prompt', title:t('line.boxTitle'), text:txt, ok:t('diag.coachCopyBtn')}; renderConfirm(); }
+  });
+}
+
+/* UX-2026-12-16 */
 function vHome(){
   var A = aggAll();
   var weak = weakUnits(2);
@@ -3678,6 +3940,10 @@ function vHome(){
     + '<div class="stat"><span class="sl">' + esc(t('home.rateLabel')) + '</span><span class="sn"><b class="num">' + (A.rate === null ? '–' : pct(A.rate)) + '</b><em>%</em></span></div>'
     + '</div>'
     + '<div class="bar goalbar"><i style="width:' + goalBar + '%"></i></div>'
+    + (started ? '<div class="resume-box" id="resumeBox"><span class="rb-k">' + esc(t('resume.label')) + '</span><button type="button" class="rb-btn" data-action="resume">' + esc(t('resume.btn', {name:certDisplayName()})) + '</button></div>' : '')
+    + '<p class="today-line" id="todayLine">' + esc(t('today.one', {task: todayOneThing()})) + '</p>'
+    + ddCardHtml()
+    + (!started ? '<button type="button" class="btn-example" data-action="example"><b>' + esc(t('example.btn')) + '</b><span>' + esc(t('example.sub')) + '</span></button>' : '')
     + '<button class="cta" data-action="' + rec.act + '"' + (rec.u ? ' data-u="' + rec.u + '"' : '') + '>'
     + '<span class="ctal"><span class="ctal-k">' + esc(t('home.todayPick')) + '</span><span class="ctal-t">' + esc(rec.title) + '</span><span class="ctal-s">' + esc(rec.sub) + '</span></span>'
     + '<span class="cta-a">' + icon('arrow') + '</span>'
@@ -3738,6 +4004,7 @@ function vHome(){
   h += '<div class="stack">'
     + bigBtn({act:'concepts', icon:'book', title:t('home.bigConcepts'), sub:t('home.bigConceptsSub')})
     + bigBtn({act:'units', icon:'layers', title:t('home.bigUnits'), sub:t('home.bigUnitsSub')})
+    + bigBtn({act:'mini5', icon:'timer', title:t('mini5.big'), sub:t('mini5.sub')})
     + bigBtn({act:'examStart', icon:'timer', title:t('home.bigExam'), sub:t('home.bigExamSub')})
     + bigBtn({act:'wrong', icon:'repeat', title:t('home.bigWrong'), sub: wr ? t('home.bigWrongSubN', {n:wr}) : t('home.bigWrongSubEmpty')})
     + bigBtn({act:'cards', icon:'cards', title:t('home.bigCards'), sub:t('home.bigCardsSub')})
@@ -3999,6 +4266,7 @@ function vDiagResult(r){
     + '<div class="leftbox">' + t('result.toFull', {n:'<b class="num">' + left + '</b>'}) + '</div>'
     + '<div class="leftsub">' + esc(t('result.subQuiz', {c:r.correct, t:r.total})) + (dg ? ' · ' + esc(t('diag.date', {d:fmtDate(dg.ts)})) : '') + '</div>'
     + '</div>';
+  h += '<button type="button" class="dbtn line-copy" data-action="copyLine">' + esc(t('line.btn')) + '</button>';
   if(r.per){
     h += '<div class="sec-title"><h2>' + esc(t('result.bySubject')) + '</h2><span>' + esc(t('result.leftBySubject')) + '</span></div>';
     h += r.per.map(function(p, i){
@@ -4046,6 +4314,7 @@ function vResult(){
     + '<div class="leftbox">' + t('result.toFull', {n:'<b class="num">' + left + '</b>'}) + '</div>'
     + '<div class="leftsub">' + esc(isExam ? t('result.subExam', {c:r.correct, t:r.total}) : t('result.subQuiz', {c:r.correct, t:r.total})) + '</div>'
     + '</div>';
+  h += '<button type="button" class="dbtn line-copy" data-action="copyLine">' + esc(t('line.btn')) + '</button>';
   if(r.per){
     h += '<div class="sec-title"><h2>' + esc(t('result.bySubject')) + '</h2><span>' + esc(t('result.leftBySubject')) + '</span></div>';
     h += r.per.map(function(p, i){
@@ -4738,12 +5007,21 @@ function handle(action, el){
       if(!cert) break;
       ask(t('cert.confirmDeleteCert', {name:cert.name}), t('cert.deleteCert'), function(){
         state.confirm = null;
+        var rmCert = null;
+        try{ rmCert = JSON.parse(JSON.stringify(cert)); }catch(e){ rmCert = null; }
         removeCert(certId);
         useCertById(getCurrentCertId());
         state.editCertId = null;
         state.view = 'picker';
         render();
-        showToast(t('cert.deleted'));
+        if(rmCert){
+          showUndoToast(t('cert.deleted'), function(){
+            var cur = getCerts();
+            if(findCert(rmCert.id)) return;
+            cur.push(rmCert); saveCerts(cur);
+            render(); showToast(t('undo.done'));
+          });
+        } else showToast(t('cert.deleted'));
       }, true);
       break;
     }
@@ -4826,24 +5104,46 @@ function handle(action, el){
     case 'certDelQ': {
       var c4 = state.editCertId ? findCert(state.editCertId) : null;
       if(!c4) break;
+      var rmQ = null, rmQI = -1;
+      (c4.questions || []).forEach(function(q, qi){ if(q.id === id){ rmQ = q; rmQI = qi; } });
       c4.questions = (c4.questions || []).filter(function(q){ return q.id !== id; });
       c4.updatedAt = Date.now();
       putCert(c4);
       LS.del(KST + id);
       if(CERT.id === c4.id) applyCustomCert(c4);
       render();
-      showToast(t('cert.deleted'));
+      if(rmQ){
+        showUndoToast(t('cert.deleted'), function(){
+          var cc = state.editCertId ? findCert(state.editCertId) : null; if(!cc) return;
+          cc.questions = cc.questions || [];
+          if(rmQI >= 0 && rmQI <= cc.questions.length) cc.questions.splice(rmQI, 0, rmQ); else cc.questions.push(rmQ);
+          cc.updatedAt = Date.now(); putCert(cc);
+          if(CERT.id === cc.id) applyCustomCert(cc);
+          render(); showToast(t('undo.done'));
+        });
+      } else showToast(t('cert.deleted'));
       break;
     }
     case 'certDelK': {
       var c5 = state.editCertId ? findCert(state.editCertId) : null;
       if(!c5) break;
+      var rmK = null, rmKI = -1;
+      (c5.cards || []).forEach(function(c, ki){ if(c.id === id){ rmK = c; rmKI = ki; } });
       c5.cards = (c5.cards || []).filter(function(c){ return c.id !== id; });
       c5.updatedAt = Date.now();
       putCert(c5);
       if(CERT.id === c5.id) applyCustomCert(c5);
       render();
-      showToast(t('cert.deleted'));
+      if(rmK){
+        showUndoToast(t('cert.deleted'), function(){
+          var cc = state.editCertId ? findCert(state.editCertId) : null; if(!cc) return;
+          cc.cards = cc.cards || [];
+          if(rmKI >= 0 && rmKI <= cc.cards.length) cc.cards.splice(rmKI, 0, rmK); else cc.cards.push(rmK);
+          cc.updatedAt = Date.now(); putCert(cc);
+          if(CERT.id === cc.id) applyCustomCert(cc);
+          render(); showToast(t('undo.done'));
+        });
+      } else showToast(t('cert.deleted'));
       break;
     }
     case 'guideAiCopy': {
@@ -4912,6 +5212,16 @@ function handle(action, el){
     case 'examStart':
       ask(t('exam.startExam'), t('exam.start'), function(){ state.confirm = null; startExam('exam'); }, false);
       break;
+    case 'mini5': startQuiz(miniQids(), t('mini5.title'), 'mini', null); break;
+    case 'example': startQuiz(sampleQids(5), t('example.title'), 'example', null); break;
+    case 'resume': {
+      var w3 = wrongList();
+      if(w3.length){ startQuiz(w3.slice(0, 5).map(function(q){ return q.id; }), t('wrong.retry', {n:Math.min(5, w3.length)}), 'wrong', null); }
+      else { var uu = weakUnits(1); if(uu.length){ startQuiz(unitIds(uu[0].id, UN[uu[0].id] ? UN[uu[0].id].si : 0), UN[uu[0].id].name, 'unit', uu[0].id); } else { showToast(t('resume.none')); } }
+      break;
+    }
+    case 'copyLine': copyResultLine(); break;
+    case 'undoToast': { var uf = undoToastFn; hideUndoToast(); if(uf) uf(); break; }
     case 'answer': answerQuiz(parseInt(i, 10)); break;
     case 'next': nextQuiz(); break;
     case 'skip': skipQuiz(); break;
@@ -5019,6 +5329,7 @@ document.addEventListener('click', function(ev){
 document.addEventListener('change', function(ev){
   var tgt = ev.target;
   if(tgt && tgt.id === 'bkFile' && tgt.files && tgt.files.length) handleBackupFile(tgt.files[0]);
+  if(tgt && tgt.id === 'examDate') handleExamDate(tgt.value);
 }, false);
 
 /* ---------- 시작 ---------- */
@@ -5049,6 +5360,153 @@ function boot(){
 document.addEventListener('DOMContentLoaded', boot);
 if(document.readyState === 'interactive' || document.readyState === 'complete'){ boot(); }
 
+/*PWA-JS-START*/
+/* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
+   공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
+   외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
+(function () {
+  'use strict';
+  var CFG = {"id": "cbt", "theme": "#0b1116"};
+  if (!CFG) return;
+  var STR = {
+    ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
+    en: { install: '📲 Install app', ios: 'Share (□↑) → Add to Home Screen to use it like an app', inapp: 'In-app browser · Open in Safari/Chrome: top-right ⋯ menu', close: 'Close', copy: 'Copy link', copied: 'Copied', copyFail: 'Copy the address bar link and paste it in Safari/Chrome' },
+    ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
+    zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
+  };
+  function pickLang() {
+    var l = '';
+    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
+    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e2) {} }
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+  var LANG = pickLang();
+  function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
+  function safe(fn) { try { fn(); } catch (e) {} }
+  function store(key, val) { try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) {} return null; }
+
+  function registerSW() {
+    safe(function () {
+      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+      if (typeof location === 'undefined') return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  function isStandalone() {
+    var r = false;
+    safe(function () {
+      if (window.navigator && window.navigator.standalone === true) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) r = true;
+    });
+    return r;
+  }
+  function ua() { try { return String(navigator.userAgent || ''); } catch (e) { return ''; } }
+
+  var deferred = null;
+  var chipEl = null;
+
+  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+
+  function copyLink(btn) {
+    var url = '';
+    try { url = String(location.href); } catch (e) { return; }
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, url.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e3) { ok = false; }
+    try { btn.textContent = ok ? S('copied') : S('copyFail'); } catch (e4) {}
+  }
+
+  function mountChip(kind, onClick) {
+    safe(function () {
+      if (chipEl || !document.body) return;
+      var st = document.getElementById('pwaChipStyle');
+      if (!st) {
+        st = document.createElement('style');
+        st.setAttribute('id', 'pwaChipStyle');
+        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+          '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
+          '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
+          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+        (document.head || document.documentElement || document.body).appendChild(st);
+      }
+      chipEl = document.createElement('div');
+      chipEl.setAttribute('id', 'pwaChip');
+      chipEl.setAttribute('role', 'region');
+      chipEl.setAttribute('aria-label', 'PWA');
+      var tx = document.createElement('span');
+      tx.setAttribute('class', 'pwa-tx');
+      tx.textContent = kind === 'install' ? S('install') : kind === 'ios' ? S('ios') : S('inapp');
+      chipEl.appendChild(tx);
+      if (kind === 'install' && onClick) {
+        var go = document.createElement('button');
+        go.setAttribute('type', 'button'); go.setAttribute('class', 'pwa-go'); go.textContent = S('install');
+        go.addEventListener('click', function () { onClick(); });
+        chipEl.appendChild(go);
+      }
+      if (kind === 'inapp') {
+        var cp = document.createElement('button');
+        cp.setAttribute('type', 'button'); cp.setAttribute('class', 'pwa-go'); cp.textContent = S('copy');
+        cp.addEventListener('click', function () { copyLink(cp); });
+        chipEl.appendChild(cp);
+      }
+      var x = document.createElement('button');
+      x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
+      x.addEventListener('click', closeChip);
+      chipEl.appendChild(x);
+      document.body.appendChild(chipEl);
+    });
+  }
+
+  function init() {
+    safe(registerSW);
+    if (!document || !document.body) return;
+    if (isStandalone()) return;
+    if (store('pwa.chip.dismiss') === '1') return;
+    var u = ua();
+    var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
+    if (inapp) { mountChip('inapp'); return; }
+    var ios = /iPhone|iPad|iPod/i.test(u);
+    if (ios) { mountChip('ios'); return; }
+    /* Android·PC(크로미움): 설치 이벤트가 오면 설치 버튼 칩을 띄운다 */
+    safe(function () {
+      window.addEventListener('beforeinstallprompt', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        deferred = ev;
+        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        mountChip('install', function () {
+          safe(function () {
+            if (!deferred) return;
+            deferred.prompt();
+            var p = deferred.userChoice;
+            deferred = null;
+            if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
+            chipEl = null;
+            if (p && p.then) p.then(function () {}, function () {});
+          });
+        });
+      });
+      window.addEventListener('appinstalled', function () { if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; });
+    });
+  }
+
+  if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('DOMContentLoaded', init);
+  safe(function () { if (document && (document.readyState === 'interactive' || document.readyState === 'complete')) init(); });
+})();
+
+/*PWA-JS-END*/
 </script>
 </body>
 </html>
