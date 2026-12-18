@@ -2,6 +2,25 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<!--PWA-HEAD-START-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="자격증 공부">
+<meta name="apple-mobile-web-app-title" content="자격증 공부">
+<meta property="og:title" content="자격증 공부 — 전기기능사·자격증 학습">
+<meta property="og:description" content="전기기능사(2027) 기본 문제 91개, 진단 테스트, 실전 모의고사, 오답노트, 플래시카드, 취득 가이드와 학원·대학 찾기까지 담은 무료 자격증 학습 웹. 4개국어·개인정보 없음.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="자격증 공부">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="자격증 공부 — 전기기능사·자격증 학습">
+<meta name="twitter:description" content="전기기능사(2027) 기본 문제 91개, 진단 테스트, 실전 모의고사, 오답노트, 플래시카드, 취득 가이드와 학원·대학 찾기까지 담은 무료 자격증 학습 웹. 4개국어·개인정보 없음.">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/og-image.png">
+<!--PWA-HEAD-END-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <script>try{var _p=null;try{_p=JSON.parse(localStorage.getItem('eq.pref'));}catch(e){}var _t=(_p==='dark'||_p==='light')?_p:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',_t);var _m=document.querySelector('meta[name="color-scheme"]');if(_m)_m.setAttribute('content',_t==='dark'?'dark light':'light dark');}catch(e){}</script>
@@ -26,7 +45,7 @@
 <meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/electrician-cbt-2027/og-image.png">
 <!--SEO-OG-END-->
 <meta name="description" content="자격증 공부 — 무료 자격증 학습 웹. 전기기능사(2027) 기본 문제 91개, 12문항 3분 진단 테스트와 취약 단원 처방, 60문항 실전 모의고사, 오답노트, 플래시카드, 내 자격증 추가(AI 문제 생성), 취득 가이드·학원/대학 찾기, 4개국어. 설치·로그인·개인정보 수집 없음.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self';">
 <style>
 /* ================= 토큰 ================= */
 :root{
@@ -532,12 +551,6 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
 .how-a{fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .how-kw{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
 </style>
-
-
-
-
-
-
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -2292,7 +2305,7 @@ ko: {
   "feedback":"💬 의견 보내기 (익명 Google Form)",
   "feedbackNote":"로그인·이메일 없이 익명으로 의견을 보낼 수 있습니다.",
   "footerDisclaimer":"비공식 무료 학습 도구입니다. 문제는 Q-Net 전기기능사 필기 출제기준(2027.1.1~2029.12.31) 범위와 기출 유형을 참고해 새로 쓴 학습용 문제이며 공식 기출 원문을 그대로 옮긴 것이 아닙니다. 시험 일정·기준은 공식 Q-Net에서 확인하세요.",
-  "footerMeta":"기준일 2026-12-16 · 비공식 무료 학습 도구 · 학습 기록은 이 브라우저에만 저장됩니다.",
+  "footerMeta":"기준일 2026-12-18 · 비공식 무료 학습 도구 · 학습 기록은 이 브라우저에만 저장됩니다.",
   "title.home":"전기기능사 필기","title.units":"단원별 학습","title.concept":"개념 카드","title.quiz":"학습","title.exam":"실전 모의평가",
   "title.result":"채점 결과","title.wrong":"오답노트","title.concepts":"기초 개념 카드","title.diagIntro":"진단 테스트","title.info":"2027 출제기준",
   "title.settings":"설정","title.cards":"플래시카드",
@@ -2393,7 +2406,7 @@ ko: {
   "settings.aboutBank":"문제","settings.aboutBankVal":"91문항 · 4지선다 · 선지별 해설",
   "settings.aboutSave":"기록","settings.aboutSaveVal":"이 브라우저(localStorage)에만 저장 · 서버 전송 없음",
   "settings.aboutPii":"개인정보","settings.aboutPiiVal":"수집 없음 · 로그인 없음",
-  "settings.aboutDate":"기준일","settings.aboutDateVal":"2026-12-16",
+  "settings.aboutDate":"기준일","settings.aboutDateVal":"2026-12-18",
   "settings.resetNote":"기록은 이 브라우저에만 저장되며 어떤 개인정보도 수집하지 않습니다.",
   "cards.intro":"카드를 눌러 뒤집고, 정답을 떠올렸다면 ‘외웠어요’를 눌러 보세요.",
   "cards.deckAll":"전체","cards.deckWeak":"약한 단원","cards.deckWrong":"오답",
@@ -2410,7 +2423,7 @@ en: {
   "feedback":"💬 Send feedback (anonymous Google Form)",
   "feedbackNote":"Feedback is anonymous — no login or email required.",
   "footerDisclaimer":"Unofficial free study tool. The questions were newly written for study based on the Q-Net Electrician Written Exam standard (2027.1.1–2029.12.31) scope and past exam patterns; they are not copies of official past papers. Check the exam schedule and standard on official Q-Net.",
-  "footerMeta":"As of 2026-12-16 · Unofficial free study tool · Study records are saved only in this browser.",
+  "footerMeta":"As of 2026-12-18 · Unofficial free study tool · Study records are saved only in this browser.",
   "title.home":"Electrician Written Exam","title.units":"Study by Unit","title.concept":"Concept Card","title.quiz":"Practice","title.exam":"Mock Exam",
   "title.result":"Results","title.wrong":"Wrong Answers","title.concepts":"Concept Cards","title.diagIntro":"Diagnostic Test","title.info":"2027 Exam Standard",
   "title.settings":"Settings","title.cards":"Flashcards",
@@ -2511,7 +2524,7 @@ en: {
   "settings.aboutBank":"Questions","settings.aboutBankVal":"91 questions · 4 choices · per-option explanations",
   "settings.aboutSave":"Records","settings.aboutSaveVal":"Saved only in this browser (localStorage) · no server transfer",
   "settings.aboutPii":"Personal info","settings.aboutPiiVal":"None collected · no login",
-  "settings.aboutDate":"As of","settings.aboutDateVal":"2026-12-16",
+  "settings.aboutDate":"As of","settings.aboutDateVal":"2026-12-18",
   "settings.resetNote":"Records are stored only in this browser and no personal information is collected.",
   "cards.intro":"Tap a card to flip it. If you recalled the answer, tap ‘Got it’.",
   "cards.deckAll":"All","cards.deckWeak":"Weak units","cards.deckWrong":"Wrong",
@@ -2528,7 +2541,7 @@ ja: {
   "feedback":"💬 意見を送る（匿名Googleフォーム）",
   "feedbackNote":"ログイン・メールアドレスなしで匿名で送れます。",
   "footerDisclaimer":"非公式の無料学習ツールです。問題はQ-Netの電気技師筆記試験の出題基準（2027.1.1～2029.12.31）の範囲と過去問の出題傾向を参考に新しく作った学習用問題で、公式の過去問題の原文をそのまま転載したものではありません。試験日程・基準は公式Q-Netでご確認ください。",
-  "footerMeta":"基準日 2026-12-16 · 非公式の無料学習ツール · 学習記録はこのブラウザにのみ保存されます。",
+  "footerMeta":"基準日 2026-12-18 · 非公式の無料学習ツール · 学習記録はこのブラウザにのみ保存されます。",
   "title.home":"電気技師 筆記","title.units":"単元別学習","title.concept":"概念カード","title.quiz":"学習","title.exam":"実戦模擬試験",
   "title.result":"採点結果","title.wrong":"誤答ノート","title.concepts":"基礎概念カード","title.diagIntro":"診断テスト","title.info":"2027年度出題基準",
   "title.settings":"設定","title.cards":"フラッシュカード",
@@ -2629,7 +2642,7 @@ ja: {
   "settings.aboutBank":"問題","settings.aboutBankVal":"91問 · 4択 · 選択肢ごとの解説",
   "settings.aboutSave":"記録","settings.aboutSaveVal":"このブラウザ（localStorage）にのみ保存 · サーバー送信なし",
   "settings.aboutPii":"個人情報","settings.aboutPiiVal":"収集なし · ログインなし",
-  "settings.aboutDate":"基準日","settings.aboutDateVal":"2026-12-16",
+  "settings.aboutDate":"基準日","settings.aboutDateVal":"2026-12-18",
   "settings.resetNote":"記録はこのブラウザにのみ保存され、個人情報は一切収集しません。",
   "cards.intro":"カードを押してめくり、答えを思い出せたら「覚えた」を押しましょう。",
   "cards.deckAll":"全体","cards.deckWeak":"苦手単元","cards.deckWrong":"誤答",
@@ -2646,7 +2659,7 @@ zh: {
   "feedback":"💬 发送意见（匿名 Google 表单）",
   "feedbackNote":"无需登录和邮箱，可匿名发送意见。",
   "footerDisclaimer":"非官方免费学习工具。题目是参考 Q-Net 电气技师笔试考试大纲（2027.1.1–2029.12.31）范围和真题出题类型重新编写的学习用题目，并非照搬官方真题原文。考试日程和标准请在官方 Q-Net 确认。",
-  "footerMeta":"基准日 2026-12-16 · 非官方免费学习工具 · 学习记录仅保存在此浏览器中。",
+  "footerMeta":"基准日 2026-12-18 · 非官方免费学习工具 · 学习记录仅保存在此浏览器中。",
   "title.home":"电气技师笔试","title.units":"按单元学习","title.concept":"概念卡","title.quiz":"练习","title.exam":"实战模拟考试",
   "title.result":"评分结果","title.wrong":"错题本","title.concepts":"基础概念卡","title.diagIntro":"诊断测试","title.info":"2027年考试大纲",
   "title.settings":"设置","title.cards":"闪卡",
@@ -2747,7 +2760,7 @@ zh: {
   "settings.aboutBank":"题目","settings.aboutBankVal":"91题 · 四选一 · 各选项解析",
   "settings.aboutSave":"记录","settings.aboutSaveVal":"仅保存在此浏览器（localStorage）· 不上传服务器",
   "settings.aboutPii":"个人信息","settings.aboutPiiVal":"不收集 · 无需登录",
-  "settings.aboutDate":"基准日","settings.aboutDateVal":"2026-12-16",
+  "settings.aboutDate":"基准日","settings.aboutDateVal":"2026-12-18",
   "settings.resetNote":"记录仅保存在此浏览器中，不收集任何个人信息。",
   "cards.intro":"点击卡片翻面，想到答案后按「记住了」。",
   "cards.deckAll":"全部","cards.deckWeak":"薄弱单元","cards.deckWrong":"错题",
@@ -6358,15 +6371,9 @@ document.addEventListener('DOMContentLoaded', boot);
 if(document.readyState === 'interactive' || document.readyState === 'complete'){ boot(); }
 
 </script>
-
-
-
-
-
-
 <!--PU-BODY-->
 <script id="pu-js">
-window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-17", "hide": ["#pmThemeMount", "#pmTop", ".langbar"], "visibleWhen": "__puCbtVisible", "note": {"ko": "학습 참고용 변형 문항입니다. 공식 시험 일정과 출제 기준은 Q-Net(한국산업인력공단)에서 확인하세요.", "en": "These are practice variations for study only. Check official exam dates and question criteria on Q-Net (HRDK).", "ja": "学習用の参考・変形問題です。公式の試験日程・出題基準はQ-Net（韓国産業人力公団）でご確認ください。", "zh": "本题为学习用参考变式题。官方考试日程及出题标准请以Q-Net（韩国产业人力公团）为准。"}, "css": "[data-pu] .setgrp:has([data-action=\"theme\"]){display:none !important}[data-pu] .langbar{display:none !important}[data-pu] .dock{bottom:0}"};
+window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-18", "hide": ["#pmThemeMount", "#pmTop", ".langbar"], "visibleWhen": "__puCbtVisible", "note": {"ko": "학습 참고용 변형 문항입니다. 공식 시험 일정과 출제 기준은 Q-Net(한국산업인력공단)에서 확인하세요.", "en": "These are practice variations for study only. Check official exam dates and question criteria on Q-Net (HRDK).", "ja": "学習用の参考・変形問題です。公式の試験日程・出題基準はQ-Net（韓国産業人力公団）でご確認ください。", "zh": "本题为学习用参考变式题。官方考试日程及出题标准请以Q-Net（韩国产业人力公团）为准。"}, "css": "[data-pu] .setgrp:has([data-action=\"theme\"]){display:none !important}[data-pu] .langbar{display:none !important}[data-pu] .dock{bottom:0}"};
 /* ============================================================
    PU — 공통 하단 바 · ⚙️ 화면 설정 (테마 / 글자 크기 / 화면 여백 / 언어)
    · 테마·언어는 각 앱이 이미 쓰던 저장키와 함수를 그대로 위임한다(window.__PU_APP).
@@ -7231,6 +7238,197 @@ window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-17", "hide": ["#pmThemeMount", "
   };
 })();
 
+/*PWA-JS-START*/
+/* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
+   공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
+   외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
+(function () {
+  'use strict';
+  var CFG = {"id": "cbt", "theme": "#166534", "chip": {"bg": "#14532D", "fg": "#F0FDF4", "goBg": "#B7CDB2", "goFg": "#16281A"}, "chipMount": ""};
+  if (!CFG) return;
+  var STR = {
+    ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
+    en: { install: '📲 Install app', ios: 'Share (□↑) → Add to Home Screen to use it like an app', inapp: 'In-app browser · Open in Safari/Chrome: top-right ⋯ menu', close: 'Close', copy: 'Copy link', copied: 'Copied', copyFail: 'Copy the address bar link and paste it in Safari/Chrome' },
+    ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
+    zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
+  };
+  function normLang(l) {
+    l = String(l || '').toLowerCase().replace(/^"|"$/g, '');
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return '';
+  }
+  function pickLang() {
+    var l = '';
+    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
+    var got = normLang(l);
+    if (got) return got;
+    /* 앱이 html lang 을 바꾸기 전(logical: 첫 로드)에는 저장된 언어 설정을 참고한다 */
+    try {
+      var keys = ['bg.lang', 'ybc.lang', 'tf27.lang', 'hp.lang', 'eq.lang'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = window.localStorage.getItem(keys[i]);
+        if (v && v !== 'ko' && v !== '"ko"') { var g2 = normLang(v); if (g2) return g2; }
+      }
+    } catch (e2) {}
+    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e3) {} }
+    return normLang(l) || 'ko';
+  }
+  var LANG = pickLang();
+  function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
+  function safe(fn) { try { fn(); } catch (e) {} }
+  function store(key, val) { try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) {} return null; }
+
+  function registerSW() {
+    safe(function () {
+      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+      if (typeof location === 'undefined') return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  function isStandalone() {
+    var r = false;
+    safe(function () {
+      if (window.navigator && window.navigator.standalone === true) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) r = true;
+    });
+    return r;
+  }
+  function ua() { try { return String(navigator.userAgent || ''); } catch (e) { return ''; } }
+
+  var deferred = null;
+  var chipEl = null;
+
+  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
+  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+
+  function copyLink(btn) {
+    var url = '';
+    try { url = String(location.href); } catch (e) { return; }
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, url.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e3) { ok = false; }
+    try { btn.textContent = ok ? S('copied') : S('copyFail'); } catch (e4) {}
+  }
+
+  function mountChip(kind, onClick) {
+    safe(function () {
+      if (chipEl || !document.body) return;
+      var st = document.getElementById('pwaChipStyle');
+      if (!st) {
+        st = document.createElement('style');
+        st.setAttribute('id', 'pwaChipStyle');
+        var cb = (CFG && CFG.chip) || {};
+        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+          '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
+          '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
+          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
+        (document.head || document.documentElement || document.body).appendChild(st);
+      }
+      chipEl = document.createElement('div');
+      chipEl.setAttribute('id', 'pwaChip');
+      chipEl.setAttribute('role', 'region');
+      chipEl.setAttribute('aria-label', 'PWA');
+      var tx = document.createElement('span');
+      tx.setAttribute('class', 'pwa-tx');
+      tx.textContent = kind === 'install' ? S('install') : kind === 'ios' ? S('ios') : S('inapp');
+      chipEl.appendChild(tx);
+      if (kind === 'install' && onClick) {
+        var go = document.createElement('button');
+        go.setAttribute('type', 'button'); go.setAttribute('class', 'pwa-go'); go.textContent = S('install');
+        go.addEventListener('click', function () { onClick(); });
+        chipEl.appendChild(go);
+      }
+      if (kind === 'inapp') {
+        var cp = document.createElement('button');
+        cp.setAttribute('type', 'button'); cp.setAttribute('class', 'pwa-go'); cp.textContent = S('copy');
+        cp.addEventListener('click', function () { copyLink(cp); });
+        chipEl.appendChild(cp);
+      }
+      var x = document.createElement('button');
+      x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
+      x.addEventListener('click', closeChip);
+      chipEl.appendChild(x);
+      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
+         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
+      var host = document.body;
+      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
+      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
+      chipKind = kind;
+      refreshChipText();
+    });
+  }
+  var chipKind = '';
+  function refreshChipText() {
+    safe(function () {
+      if (!chipEl) return;
+      var nl = pickLang();
+      if (nl !== LANG) { LANG = nl; }
+      var tx = chipEl.querySelector ? chipEl.querySelector('.pwa-tx') : null;
+      if (tx) tx.textContent = chipKind === 'install' ? S('install') : chipKind === 'ios' ? S('ios') : S('inapp');
+      var go = chipEl.querySelector ? chipEl.querySelector('.pwa-go') : null;
+      if (go) go.textContent = chipKind === 'install' ? S('install') : S('copy');
+      var x = chipEl.querySelector ? chipEl.querySelector('.pwa-x') : null;
+      if (x) x.setAttribute('aria-label', S('close'));
+    });
+  }
+  function watchLang() {
+    safe(function () {
+      if (typeof MutationObserver !== 'function' || !document.documentElement) return;
+      var mo = new MutationObserver(function () { refreshChipText(); });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    });
+  }
+
+  function init() {
+    safe(registerSW);
+    watchLang();
+    if (!document || !document.body) return;
+    if (isStandalone()) return;
+    if (store(dismissKey()) === '1') return;
+    var u = ua();
+    var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
+    if (inapp) { mountChip('inapp'); return; }
+    var ios = /iPhone|iPad|iPod/i.test(u);
+    if (ios) { mountChip('ios'); return; }
+    /* Android·PC(크로미움): 설치 이벤트가 오면 설치 버튼 칩을 띄운다 */
+    safe(function () {
+      window.addEventListener('beforeinstallprompt', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        deferred = ev;
+        if (store(dismissKey()) === '1' || isStandalone()) return;
+        mountChip('install', function () {
+          safe(function () {
+            if (!deferred) return;
+            deferred.prompt();
+            var p = deferred.userChoice;
+            deferred = null;
+            if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
+            chipEl = null;
+            if (p && p.then) p.then(function () {}, function () {});
+          });
+        });
+      });
+      window.addEventListener('appinstalled', function () { if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; });
+    });
+  }
+
+  if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('DOMContentLoaded', init);
+  safe(function () { if (document && (document.readyState === 'interactive' || document.readyState === 'complete')) init(); });
+})();
+
+/*PWA-JS-END*/
 </script>
 </body>
 </html>
