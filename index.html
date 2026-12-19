@@ -550,6 +550,8 @@ html[data-theme="dark"] .opt.ok .ol{color:#06231a}
 .how-t{font-size:8.5px;font-weight:800;fill:var(--ink-2)}
 .how-a{fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .how-kw{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
+/* 결과 화면 하단 응원 1줄 (2026-12-19) */
+.cheer{margin:16px 2px 2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--selbg);color:var(--ink);font-size:13.5px;line-height:1.6;font-weight:600;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -571,6 +573,19 @@ html[data-pu-theme="light"]{
   --pu-barline:rgba(15,23,35,.10);
   --pu-chip:#FBFCFE;
   --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="sepia"]{
+  --pu-surface:#FBF3DF;
+  --pu-surface2:#EFE2C4;
+  --pu-ink:#33261A;
+  --pu-ink2:#5B4932;
+  --pu-muted:#7C6A50;
+  --pu-line:rgba(60,40,15,.16);
+  --pu-line2:rgba(60,40,15,.28);
+  --pu-bar:rgba(251,243,223,.94);
+  --pu-barline:rgba(60,40,15,.12);
+  --pu-chip:#F6ECD2;
+  --pu-shadow:0 -18px 48px -18px rgba(60,40,15,.28);
 }
 html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
   --pu-surface:#171C26;
@@ -2359,6 +2374,7 @@ ko: {
   "result.wrongN":"틀린 문제 {n}","result.tapToSee":"눌러서 해설 보기",
   "result.wrongSaved":"틀린 문제는 모두 오답노트에 저장되었습니다. 지금 바로 다시 풀면 기억이 오래갑니다.",
   "result.perfect":"전부 맞혔습니다. 이 범위는 완료입니다.","result.retryWrong":"틀린 문제 {n}개 다시 풀기","result.goHome":"홈으로",
+  "result.cheer":"틀린 문제는 약점이 아니라 다음에 맞힐 문제예요. 오늘 한 단원만 더 풀어 봐요.",
   "result.noAns":"응답 없음","result.myAns":"내 답","result.answerLabel":"정답","result.keyShort":"핵심","result.trapShort":"함정","result.tipShort":"암기",
   "diag.presTitle":"취약 단원 맞춤 처방 1~3순위","diag.presSub":"이 순서대로 공부하세요",
   "diag.rank":"{n}순위","diag.rankMeta":"진단 {t}문항 중 {w}개 틀림 · 정답률 {r}%",
@@ -2477,6 +2493,7 @@ en: {
   "result.wrongN":"Wrong {n}","result.tapToSee":"Tap to see explanation",
   "result.wrongSaved":"All wrong answers were saved to your wrong-answer note. Retry them now for longer memory.",
   "result.perfect":"All correct. This range is complete.","result.retryWrong":"Retry {n} wrong questions","result.goHome":"Home",
+  "result.cheer":"A missed question is not a weakness — it is one you will get right next time. Try one more unit today.",
   "result.noAns":"No answer","result.myAns":"My answer","result.answerLabel":"Answer","result.keyShort":"Key","result.trapShort":"Trap","result.tipShort":"Tip",
   "diag.presTitle":"Personal prescription · weak units ranked 1–3","diag.presSub":"Study in this order",
   "diag.rank":"Rank {n}","diag.rankMeta":"Missed {w} of {t} diagnostic questions · accuracy {r}%",
@@ -2595,6 +2612,7 @@ ja: {
   "result.wrongN":"間違えた問題 {n}","result.tapToSee":"押して解説を見る",
   "result.wrongSaved":"間違えた問題はすべて誤答ノートに保存されました。今すぐ解き直すと記憶に残ります。",
   "result.perfect":"全問正解です。この範囲は完了です。","result.retryWrong":"間違えた問題 {n}問をもう一度","result.goHome":"ホームへ",
+  "result.cheer":"間違えた問題は弱点ではなく、次に正解できる問題です。今日はもう1単元だけ解いてみましょう。",
   "result.noAns":"未回答","result.myAns":"自分の答え","result.answerLabel":"正解","result.keyShort":"核心","result.trapShort":"罠","result.tipShort":"暗記",
   "diag.presTitle":"苦手単元のカスタム処方 1～3位","diag.presSub":"この順番で学習しましょう",
   "diag.rank":"第{n}位","diag.rankMeta":"診断 {t}問中 {w}問間違い · 正答率 {r}%",
@@ -2713,6 +2731,7 @@ zh: {
   "result.wrongN":"错题 {n}","result.tapToSee":"点击查看解析",
   "result.wrongSaved":"错题已全部保存到错题本。现在马上重做，记忆更持久。",
   "result.perfect":"全部正确。这个范围已完成。","result.retryWrong":"重做 {n} 道错题","result.goHome":"回到首页",
+  "result.cheer":"做错的题不是弱点，而是下次能答对的题。今天再多练一个单元吧。",
   "result.noAns":"未作答","result.myAns":"我的答案","result.answerLabel":"正确答案","result.keyShort":"核心","result.trapShort":"陷阱","result.tipShort":"记忆",
   "diag.presTitle":"薄弱单元个性化处方 第1~3位","diag.presSub":"请按这个顺序学习",
   "diag.rank":"第{n}位","diag.rankMeta":"诊断 {t} 题中错 {w} 题 · 正确率 {r}%",
@@ -5266,6 +5285,7 @@ function vDiagResult(r){
   } else {
     h += '<div class="empty"><span class="bigmark">✓</span>' + esc(t('result.perfect')) + '</div>';
   }
+  h += '<p class="cheer">' + esc(t('result.cheer')) + '</p>';
   h += '<div class="dock"><div class="in">'
     + '<button class="dbtn pri" data-action="diagStart">' + esc(t('diag.again')) + '</button>'
     + '<button class="dbtn ghost" data-action="home" aria-label="' + esc(t('result.goHome')) + '">⌂</button>'
@@ -5322,6 +5342,7 @@ function vResult(){
   } else {
     h += '<div class="empty"><span class="bigmark">✓</span>' + esc(t('result.perfect')) + '</div>';
   }
+  h += '<p class="cheer">' + esc(t('result.cheer')) + '</p>';
   h += '<div class="dock"><div class="in">'
     + (r.wrong && r.wrong.length
         ? '<button class="dbtn pri" data-action="wrongThis">' + esc(t('result.retryWrong', {n:r.wrong.length})) + '</button>'
@@ -6393,22 +6414,22 @@ window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-18", "hide": ["#pmThemeMount", "
   /* ---------- 문구 ---------- */
   var TX = {
     ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로', list: '목록', copied: '복사했어요', copyHint: '이 기기에서는 자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 복사해 주세요.', copySel: '전체 선택', copyTitle: '복사할 내용',
-      theme: '테마', light: '라이트', dark: '다크',
+      theme: '테마', light: '라이트', dark: '다크', sep: '세피아',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
     en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top', list: 'List', copied: 'Copied', copyHint: 'Automatic copy is blocked on this device. Press and hold the text below to copy it.', copySel: 'Select all', copyTitle: 'Text to copy',
-      theme: 'Theme', light: 'Light', dark: 'Dark',
+      theme: 'Theme', light: 'Light', dark: 'Dark', sep: 'Sepia',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
     ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ', list: '一覧', copied: 'コピーしました', copyHint: 'この端末では自動コピーが使えません。下の文字を長押ししてコピーしてください。', copySel: 'すべて選択', copyTitle: 'コピーする内容',
-      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク', sep: 'セピア',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
     zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部', list: '列表', copied: '已复制', copyHint: '此设备无法自动复制，请长按下方文字复制。', copySel: '全选', copyTitle: '要复制的内容',
-      theme: '主题', light: '浅色', dark: '深色',
+      theme: '主题', light: '浅色', dark: '深色', sep: '复古米色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
       lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
@@ -6704,7 +6725,9 @@ window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-18", "hide": ["#pmThemeMount", "
     hd.appendChild(ttl); hd.appendChild(x);
     var body = el('div', 'pu-body'); body.id = 'puBody';
 
-    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    var themeItems = [['light', 'light'], ['dark', 'dark']];
+    if (CFG.sepia) themeItems.push(['sepia', 'sep']);
+    body.appendChild(group('theme', themeItems, 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
     if (LANGS.length > 1) {
@@ -6800,7 +6823,8 @@ window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-18", "hide": ["#pmThemeMount", "
   }
 
   function syncThemeAttr() {
-    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    var raw = themeNow();
+    var t = raw === 'dark' ? 'dark' : (raw === 'sepia' && CFG.sepia ? 'sepia' : 'light');
     D.documentElement.setAttribute('data-pu-theme', t);
     return t;
   }
@@ -6823,7 +6847,7 @@ window.PU_CFG={"app": "ecbtw", "asOf": "2026-12-18", "hide": ["#pmThemeMount", "
     var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
     var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
     var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
-    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    var k = { theme: CFG.sepia ? ['light', 'dark', 'sep'] : ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
     for (var g in k) {
       var seg = D.getElementById('puSeg_' + g);
       if (!seg) continue;
